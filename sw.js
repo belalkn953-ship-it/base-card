@@ -1,4 +1,4 @@
-const CACHE_NAME='base-card-offline-v45';
+const CACHE_NAME='base-card-offline-v46';
 const APP_SHELL=[
   './','./index.html','./styles.css?v=56','./app.js?v=179',
   './supabase-config.js','./km-game-catalog.js?v=4','./km-images.js?v=5','./my-payments.js?v=3',
