@@ -52,3 +52,5 @@ body.is-offline{overflow:hidden}.offline-overlay{position:fixed;inset:0;z-index:
 .landing-visual .hero-tiles small{font-size:10px;line-height:1.45}
 @media(max-width:760px){.landing-visual .hero-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.landing-visual{padding:15px}.landing-visual .hero-tiles{gap:9px}.landing-visual .hero-tiles div{min-height:116px;padding:12px 8px;font-size:25px}}
+
+#chatappsGrid .chat-fix-card h3{color:#f5f7ff!important}
