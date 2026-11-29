@@ -1,6 +1,6 @@
-const CACHE_NAME='base-card-offline-v43';
+const CACHE_NAME='base-card-offline-v44';
 const APP_SHELL=[
-  './','./index.html','./styles.css?v=54','./app.js?v=179',
+  './','./index.html','./styles.css?v=55','./app.js?v=179',
   './supabase-config.js','./km-game-catalog.js?v=4','./km-images.js?v=5','./my-payments.js?v=3',
   './account-security.js?v=6','./chatapps-fix-v6.js?v=37','./kmcard-ui.js?v=51',
   './transfer-fallback.js?v=16','./manifest.webmanifest?v=2','./icon-192.png?v=2','./icon-512.png?v=2','./icon-192-maskable.png?v=2','./icon-512-maskable.png?v=2'
