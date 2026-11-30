@@ -1,0 +1,61 @@
+/* Base Card layout refresh, staged separately from purchase/account logic. */
+body.layout-refresh-v1 .site-header{
+  position:fixed; inset:0 0 0 auto; z-index:100; width:280px; height:100vh;
+  overflow-y:auto; background:rgba(8,12,22,.97); backdrop-filter:blur(16px);
+  border-bottom:0; border-left:1px solid var(--line); box-shadow:-14px 0 36px #0002;
+}
+body.layout-refresh-v1 .site-header .nav{
+  width:100%; min-height:100vh; height:auto; margin:0; padding:22px 16px 18px;
+  display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:22px;
+}
+body.layout-refresh-v1 .site-header .brand{padding:0 5px 18px;border-bottom:1px solid var(--line);}
+body.layout-refresh-v1 .site-header .nav nav{
+  width:100%; display:flex; flex-direction:column; align-items:stretch; gap:5px;
+  color:var(--muted); font-size:13px;
+}
+body.layout-refresh-v1 .site-header .nav nav a:not(.btn){
+  display:flex; align-items:center; min-height:44px; padding:10px 12px;
+  border:1px solid transparent; border-radius:11px; transition:background .18s,border-color .18s,color .18s;
+}
+body.layout-refresh-v1 .site-header .nav nav a:not(.btn):hover,
+body.layout-refresh-v1 .site-header .nav nav a:not(.btn):focus-visible{
+  color:var(--text); background:linear-gradient(110deg,#6d7cff20,#35d9e910); border-color:#6d7cff35; outline:none;
+}
+body.layout-refresh-v1 .site-header .nav nav .google-btn{width:100%; min-height:44px; margin-top:10px;}
+body.layout-refresh-v1 .site-header .user-menu{display:flex;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:11px;}
+body.layout-refresh-v1 main{margin-right:280px; min-height:100vh;}
+body.layout-refresh-v1 main > #sectionHome{padding-top:34px;}
+body.layout-refresh-v1 .section{padding-top:42px;padding-bottom:42px;}
+body.layout-refresh-v1 .section-title{margin-bottom:20px;}
+body.layout-refresh-v1 .section-back{padding-top:18px;}
+body.layout-refresh-v1 .quick-section-card{min-height:174px;border-radius:15px;}
+body.layout-refresh-v1 .panel,
+body.layout-refresh-v1 .contact-card,
+body.layout-refresh-v1 .wallet-card{border-radius:15px;}
+body.layout-refresh-v1 .two-col{gap:14px;}
+body.layout-refresh-v1 .games-grid{gap:13px;}
+body.layout-refresh-v1 :where(button,a,input,select,textarea):focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+@media(max-width:900px){
+  body.layout-refresh-v1 .site-header{position:sticky;inset:auto;width:100%;height:auto;max-height:none;overflow:visible;border-left:0;border-bottom:1px solid var(--line);box-shadow:0 8px 24px #0002;}
+  body.layout-refresh-v1 .site-header .nav{width:min(1160px,calc(100% - 28px));min-height:72px;height:auto;margin:auto;padding:10px 0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;}
+  body.layout-refresh-v1 .site-header .brand{flex:0 0 auto;padding:0;border:0;font-size:16px;}
+  body.layout-refresh-v1 .site-header .brand-icon{width:36px;height:36px;}
+  body.layout-refresh-v1 .site-header .nav nav{flex:1 1 auto;min-width:0;width:auto;display:flex;flex-direction:row;align-items:center;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;white-space:nowrap;}
+  body.layout-refresh-v1 .site-header .nav nav a:not(.btn){flex:0 0 auto;min-height:40px;padding:8px 10px;font-size:12px;}
+  body.layout-refresh-v1 .site-header .nav nav .google-btn{flex:0 0 auto;width:auto;min-height:40px;margin:0 4px;padding:8px 12px;}
+  body.layout-refresh-v1 main{margin-right:0;}
+  body.layout-refresh-v1 main > #sectionHome{padding-top:20px;}
+  body.layout-refresh-v1 .section{padding-top:34px;padding-bottom:34px;}
+}
+@media(max-width:560px){
+  body.layout-refresh-v1 .site-header .nav{width:calc(100% - 20px);min-height:64px;gap:8px;}
+  body.layout-refresh-v1 .site-header .brand{font-size:14px;gap:7px;}
+  body.layout-refresh-v1 .site-header .brand-icon{width:32px;height:32px;border-radius:10px;font-size:18px;}
+  body.layout-refresh-v1 .site-header .brand small{font-size:9px;}
+  body.layout-refresh-v1 .site-header .nav nav a:not(.btn){min-height:36px;padding:6px 8px;font-size:11px;}
+  body.layout-refresh-v1 .site-header .nav nav .google-btn{min-height:36px;padding:6px 9px;font-size:11px;}
+  body.layout-refresh-v1 .section{padding-top:28px;padding-bottom:28px;}
+  body.layout-refresh-v1 .section-title{align-items:flex-start;flex-direction:column;gap:8px;}
+  body.layout-refresh-v1 .section-title h2{font-size:25px;}
+}
+@media(prefers-reduced-motion:reduce){body.layout-refresh-v1 *,body.layout-refresh-v1 *::before,body.layout-refresh-v1 *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;}}
