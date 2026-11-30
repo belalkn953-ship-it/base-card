@@ -27,12 +27,12 @@
  .bc-mobile-bottom a{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border-radius:12px;color:#c7d2e1;text-decoration:none;font:700 12px Tahoma,Arial,sans-serif}
  .bc-mobile-bottom a[aria-current=page]{background:#4381b22b;color:#fff}
  .bc-mobile-bottom svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
- .bc-home-compact{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;max-width:920px;margin-inline:auto}
- .bc-home-compact .quick-section-card{display:grid!important;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:2px 10px!important;min-height:82px!important;height:auto!important;padding:12px 14px!important;border-radius:14px!important;text-align:right;overflow:hidden}
- .bc-home-compact .quick-section-card .quick-icon{grid-row:1/3;width:38px!important;height:38px!important;min-height:38px!important;border-radius:11px!important;font-size:20px!important}
+ .bc-home-compact{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;max-width:660px;margin-inline:auto}
+ .bc-home-compact .quick-section-card{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:10px!important;min-width:0;min-height:210px!important;height:auto!important;aspect-ratio:0.86;padding:14px 8px!important;border-radius:18px!important;text-align:center;overflow:hidden}
+ .bc-home-compact .quick-section-card .quick-icon{width:68px!important;height:68px!important;min-height:68px!important;border-radius:14px!important;font-size:35px!important}
  .bc-home-compact .quick-section-card strong{font-size:13px!important;line-height:1.4}
  .bc-home-compact .quick-section-card small{display:none!important}
- .bc-home-compact .quick-section-card>b{grid-column:2;grid-row:2;margin:0!important;font-size:10px!important}
+ .bc-home-compact .quick-section-card>b{margin:0!important;font-size:10px!important}
  .bc-home-compact .quick-section-card.bc-home-hidden{display:none!important}
  .bc-home-compact .quick-section-card .bc-game-icons{display:flex;align-items:center;justify-content:center;gap:2px;overflow:hidden}
  .bc-home-compact .quick-section-card .bc-game-icons img{width:48%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
@@ -46,13 +46,13 @@
   .bc-mobile-bottom{position:fixed;inset:auto 0 0;display:grid}
   main{padding-bottom:calc(75px + env(safe-area-inset-bottom))!important}
   main>#sectionHome{padding-top:14px!important}
-  .bc-home-compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important}
-  .bc-home-compact .quick-section-card{min-height:72px!important;padding:9px 10px!important;grid-template-columns:34px minmax(0,1fr);gap:2px 8px!important}
-  .bc-home-compact .quick-section-card .quick-icon{width:32px!important;height:32px!important;min-height:32px!important;font-size:17px!important}
-  .bc-home-compact .quick-section-card strong{font-size:11px!important}
-  .bc-home-compact .quick-section-card>b{font-size:9px!important}
+  .bc-home-compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;max-width:430px}
+  .bc-home-compact .quick-section-card{min-height:180px!important;padding:12px 7px!important;gap:8px!important}
+  .bc-home-compact .quick-section-card .quick-icon{width:60px!important;height:60px!important;min-height:60px!important;font-size:30px!important}
+  .bc-home-compact .quick-section-card strong{font-size:12px!important}
+  .bc-home-compact .quick-section-card>b{font-size:10px!important}
  }
- @media(max-width:380px){.bc-home-compact{gap:7px!important}.bc-home-compact .quick-section-card{min-height:68px!important;padding:8px!important;grid-template-columns:29px minmax(0,1fr)}.bc-home-compact .quick-section-card .quick-icon{width:28px!important;height:28px!important;min-height:28px!important;font-size:15px!important}.bc-home-compact .quick-section-card strong{font-size:10px!important}}
+ @media(max-width:380px){.bc-home-compact{gap:8px!important}.bc-home-compact .quick-section-card{min-height:170px!important;padding:10px 6px!important}.bc-home-compact .quick-section-card .quick-icon{width:55px!important;height:55px!important;min-height:55px!important;font-size:28px!important}.bc-home-compact .quick-section-card strong{font-size:11px!important}}
  @media(min-width:901px){.bc-mobile-topbar,.bc-mobile-drawer,.bc-mobile-scrim,.bc-mobile-bottom{display:none!important}}
  `;d.head.appendChild(css);
  function el(tag,cls,text){var n=d.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n}
