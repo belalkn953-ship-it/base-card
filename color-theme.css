@@ -65,3 +65,7 @@ body[data-theme="light"] .theme-toggle{color:#31516f}
 body.layout-refresh-v1 .site-header .user-menu.hidden{display:none}
 body.layout-refresh-v1[data-theme="light"] .section-title label,body.layout-refresh-v1[data-theme="light"] .panel label{color:#416d99}
 body.layout-refresh-v1 .whatsapp,body.layout-refresh-v1 #accountSecurityBtn{background:linear-gradient(135deg,#3e78b5,#183759);color:#fff}
+/* Neutralize the original orange second-card accent in both modes. */
+body.layout-refresh-v1 .game-card,body.layout-refresh-v1 .game-card:nth-child(2){background:linear-gradient(145deg,#162c4b,#0d1d33);border-color:var(--line)}
+body.layout-refresh-v1[data-theme="light"] .game-card,body.layout-refresh-v1[data-theme="light"] .game-card:nth-child(2){background:linear-gradient(145deg,#e8f0f9,#f8fafd);border-color:#d5e0ec;color:#26374d}
+body.layout-refresh-v1[data-theme="light"] .package-card.selected{background:#dceafa;border-color:#497bad;box-shadow:0 0 0 2px #497bad44}
