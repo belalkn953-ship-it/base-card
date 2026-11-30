@@ -16,7 +16,6 @@ body.bc-freefire-gallery #bcPackageBack{display:none;width:100%;margin-top:10px;
 body.bc-freefire-gallery:not(.bc-package-selected) #orderForm .bc-order-field,
 body.bc-freefire-gallery:not(.bc-package-selected) #orderForm>.btn,
 body.bc-freefire-gallery:not(.bc-package-selected) #orderForm>.duplicate-order-warning{display:none!important}
-body.bc-freefire-gallery.bc-package-selected #orderForm .bc-order-field{display:block!important}
 body.bc-freefire-gallery.bc-package-selected #orderForm>.btn{display:inline-flex!important}
 body.bc-freefire-gallery.bc-package-selected #orderForm>.duplicate-order-warning{display:block!important}
 body.bc-freefire-gallery.bc-package-selected #packagesGrid{display:none!important}
@@ -28,3 +27,4 @@ body[data-theme="light"].bc-freefire-gallery #packagesGrid .package-price{color:
 body[data-theme="light"].bc-freefire-gallery #bcPackageBack{color:#20364d;border-color:#d3e0ec}
 @media(max-width:900px){body.bc-freefire-gallery #packagesGrid.packages-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @media(max-width:560px){body.bc-freefire-gallery #packagesGrid.packages-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}body.bc-freefire-gallery #packagesGrid .package-card{padding:8px;border-radius:13px}body.bc-freefire-gallery #packagesGrid .bc-product-image{border-radius:9px}body.bc-freefire-gallery #packagesGrid .package-name{font-size:11px}body.bc-freefire-gallery #packagesGrid .package-price{font-size:12px}}
+body.bc-freefire-gallery.bc-package-selected #customerNameField{display:none!important}
