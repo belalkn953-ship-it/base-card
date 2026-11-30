@@ -1,0 +1,30 @@
+/* Isolated Base Card product-gallery review: adapts existing Free Fire product selection without touching commerce code. */
+body.bc-freefire-gallery #order .two-col{grid-template-columns:minmax(0,1fr);max-width:980px;margin-inline:auto}
+body.bc-freefire-gallery #orderForm{max-width:100%}
+body.bc-freefire-gallery #packagesGrid.packages-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+body.bc-freefire-gallery #packagesGrid .package-card{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;min-width:0;min-height:0;padding:10px;border-radius:16px;text-align:right;background:linear-gradient(160deg,#12233a,#0a1728);border:1px solid rgba(150,190,225,.2);box-shadow:0 8px 22px rgba(0,0,0,.12);overflow:hidden}
+body.bc-freefire-gallery #packagesGrid .package-card:hover{transform:translateY(-3px);border-color:#79b8e8a6;box-shadow:0 14px 28px rgba(3,17,31,.28)}
+body.bc-freefire-gallery #packagesGrid .package-card.selected{border-color:#69aee2;box-shadow:0 0 0 2px rgba(105,174,226,.2),0 12px 26px rgba(3,17,31,.23)}
+body.bc-freefire-gallery #packagesGrid .bc-product-image{display:block;width:100%;aspect-ratio:1.42;object-fit:cover;border-radius:11px;background:linear-gradient(145deg,#1b3857,#10243a)}
+body.bc-freefire-gallery #packagesGrid .bc-product-image.brand-art{object-fit:contain;padding:16px}
+body.bc-freefire-gallery #packagesGrid .package-icon{position:absolute;inset:18px auto auto 18px;z-index:1;width:27px;height:27px;border:1px solid #ffffff2c;background:#0b1a2bcc;color:#b7dcf7;backdrop-filter:blur(7px)}
+body.bc-freefire-gallery #packagesGrid .package-name{min-height:2.6em;margin-top:4px;font-size:13px;line-height:1.45;color:var(--bc-text,#eef6ff)}
+body.bc-freefire-gallery #packagesGrid .package-price{font-size:14px;color:var(--bc-text,#fff)}
+body.bc-freefire-gallery #packagesGrid .package-usd{font-size:10px;line-height:1.4;color:#95c4a9}
+body.bc-freefire-gallery #packagesGrid .package-check{top:auto;left:12px;bottom:12px}
+body.bc-freefire-gallery #bcPackageBack{display:none;width:100%;margin-top:10px;border:1px solid var(--bc-line,rgba(255,255,255,.15));border-radius:10px;padding:10px 13px;background:transparent;color:var(--bc-text,#eef6ff);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+body.bc-freefire-gallery:not(.bc-package-selected) #orderForm .bc-order-field,
+body.bc-freefire-gallery:not(.bc-package-selected) #orderForm>.btn,
+body.bc-freefire-gallery:not(.bc-package-selected) #orderForm>.duplicate-order-warning{display:none!important}
+body.bc-freefire-gallery.bc-package-selected #orderForm .bc-order-field{display:block!important}
+body.bc-freefire-gallery.bc-package-selected #orderForm>.btn{display:inline-flex!important}
+body.bc-freefire-gallery.bc-package-selected #orderForm>.duplicate-order-warning{display:block!important}
+body.bc-freefire-gallery.bc-package-selected #packagesGrid{display:none!important}
+body.bc-freefire-gallery.bc-package-selected #bcPackageBack{display:block}
+body.bc-freefire-gallery.bc-package-selected .package-picker>label{display:none}
+body[data-theme="light"].bc-freefire-gallery #packagesGrid .package-card{background:linear-gradient(160deg,#fff,#edf4fa);border-color:#d3e0ec;box-shadow:0 8px 20px rgba(29,60,90,.08)}
+body[data-theme="light"].bc-freefire-gallery #packagesGrid .package-name,
+body[data-theme="light"].bc-freefire-gallery #packagesGrid .package-price{color:#20364d}
+body[data-theme="light"].bc-freefire-gallery #bcPackageBack{color:#20364d;border-color:#d3e0ec}
+@media(max-width:900px){body.bc-freefire-gallery #packagesGrid.packages-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(max-width:560px){body.bc-freefire-gallery #packagesGrid.packages-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}body.bc-freefire-gallery #packagesGrid .package-card{padding:8px;border-radius:13px}body.bc-freefire-gallery #packagesGrid .bc-product-image{border-radius:9px}body.bc-freefire-gallery #packagesGrid .package-name{font-size:11px}body.bc-freefire-gallery #packagesGrid .package-price{font-size:12px}}
