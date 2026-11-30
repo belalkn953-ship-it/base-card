@@ -1,3 +1,4 @@
+(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='./bc-package-cards-review-20261130.css?v=1';document.head.appendChild(l)})();
 /* Temporary visual-only Base Card review. Existing order form and submit handler remain authoritative. */
 (function(){
  'use strict';
