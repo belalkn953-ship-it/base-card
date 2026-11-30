@@ -1,0 +1,63 @@
+/* Base Card palette: deep navy + white, with a soft blue-gray light mode. */
+:root{
+  --bg:#071426;--panel:#0d1d33;--panel2:#122640;--line:rgba(148,180,220,.18);
+  --text:#f4f8ff;--muted:#a9bbd2;--blue:#2f65a3;--cyan:#76b7ef;--violet:#557eae;
+  --green:#63c6a3;--orange:#e7b66d;--danger:#e78091;
+}
+body{background:radial-gradient(circle at 78% -10%,rgba(45,91,151,.23),transparent 31%),radial-gradient(circle at 12% 12%,rgba(80,144,201,.12),transparent 25%),var(--bg);color:var(--text)}
+.brand-icon,.btn:not(.ghost),.package-card.selected .package-check{background:linear-gradient(135deg,#3e78b5,#234c7d 58%,#183759);color:#fff}
+.btn{box-shadow:0 8px 22px rgba(20,55,96,.28)}
+.btn.ghost,.mini-btn,.badge{border-color:var(--line);color:var(--text)}
+.quick-section-card,.landing-visual,.wallet-card,.package-card,.panel,.contact-card,.game-card,.topup-panel,.side{
+  border-color:var(--line)
+}
+.quick-section-card.wallet-card-link,.quick-section-card.track-card,.quick-section-card.support-card{background:linear-gradient(145deg,#102944,#0a192b)}
+.quick-section-card:after,.game-card:after{background:#5689bb20}
+.quick-section-card:hover,.package-card:hover{border-color:#76b7ef80}
+.section-title label,.panel label,.quick-section-card b{color:#8ac8f5}
+input,select,textarea{border-color:#294361!important}
+
+body[data-theme="light"]{
+  --bg:#f1f5fb;--panel:#fff;--panel2:#e8eef6;--line:rgba(46,76,112,.16);
+  --text:#26374d;--muted:#687b92;--blue:#2d5d91;--cyan:#326b9f;--violet:#486f9d;
+  --green:#347c68;--orange:#986727;--danger:#b44b5d;
+  background:radial-gradient(circle at 80% -12%,rgba(84,132,185,.12),transparent 32%),#f1f5fb;color:var(--text)
+}
+body[data-theme="light"] .site-header{background:rgba(248,251,255,.97);border-color:#d9e2ee;box-shadow:0 8px 24px rgba(35,62,94,.08)}
+body[data-theme="light"] .site-header .brand small,body[data-theme="light"] .nav nav{color:#687b92}
+body[data-theme="light"] .nav nav a:hover,body[data-theme="light"] .nav nav a:focus-visible{color:#20354d!important}
+body[data-theme="light"] .panel,body[data-theme="light"] .contact-card,body[data-theme="light"] .landing-visual{
+  background:#fff;border-color:#dce5ef;box-shadow:0 8px 24px rgba(34,62,94,.055)
+}
+body[data-theme="light"] .quick-section-card,body[data-theme="light"] .quick-section-card.wallet-card-link,body[data-theme="light"] .quick-section-card.track-card,body[data-theme="light"] .quick-section-card.support-card{
+  background:linear-gradient(145deg,#fff,#f3f7fc);border-color:#dce5ef;box-shadow:0 7px 20px rgba(34,62,94,.06)
+}
+body[data-theme="light"] .wallet-card,body[data-theme="light"] .package-card{
+  background:linear-gradient(145deg,#fff,#f1f5fa);border-color:#dbe4ef;color:#26374d
+}
+body[data-theme="light"] .game-card,body[data-theme="light"] .km-provider{
+  background:linear-gradient(145deg,#e8f0f9,#f8fafd);border-color:#d5e0ec;color:#26374d
+}
+body[data-theme="light"] .game-card p,body[data-theme="light"] .package-card .package-name,body[data-theme="light"] .package-card .package-price,
+body[data-theme="light"] .quick-section-card strong,body[data-theme="light"] .quick-section-card b,
+body[data-theme="light"] .section-back strong,body[data-theme="light"] .section-title h1,body[data-theme="light"] .section-title h2,
+body[data-theme="light"] .panel h3,body[data-theme="light"] .contact-card h3{color:#26374d}
+body[data-theme="light"] .section-title p,body[data-theme="light"] .muted,body[data-theme="light"] .quick-section-card small,
+body[data-theme="light"] .landing-visual small,body[data-theme="light"] .wallet-card small{color:#687b92}
+body[data-theme="light"] input,body[data-theme="light"] select,body[data-theme="light"] textarea{
+  color:#26374d!important;background:#f8fafd!important;border-color:#cfdae8!important
+}
+body[data-theme="light"] input::placeholder,body[data-theme="light"] textarea::placeholder{color:#8291a5}
+body[data-theme="light"] .badge,body[data-theme="light"] .package-icon{background:#e8f0f9;color:#315c88}
+body[data-theme="light"] .site-toast,body[data-theme="light"] .offline-card,body[data-theme="light"] .customer-push-consent-card{color:#26374d}
+body[data-theme="light"] .price-note,body[data-theme="light"] .packages-empty,body[data-theme="light"] .payment{background:#f6f9fd;border-color:#d5dfeb;color:#40556f}
+body[data-theme="light"] .landing-visual .float{background:#e8f0f8;color:#315d88}
+body[data-theme="light"] .game-card .btn,body[data-theme="light"] .quick-section-card .btn{color:#fff}
+.theme-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin-top:6px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.045);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s,border-color .18s}
+.theme-toggle:hover{background:rgba(90,145,203,.14);border-color:#76b7ef88}
+body[data-theme="light"] .theme-toggle{background:#f0f5fb;color:#31516f;border-color:#d8e2ee}
+@media(max-width:900px){.theme-toggle{flex:0 0 auto;width:auto;min-height:40px;margin:0;padding:8px 10px;white-space:nowrap}}
+body.layout-refresh-v1 .site-header{background:rgba(7,20,38,.97)}
+body.layout-refresh-v1[data-theme="light"] .site-header{background:rgba(248,251,255,.97)}
+body.layout-refresh-v1 .site-header .nav nav a:not(.btn):hover,body.layout-refresh-v1 .site-header .nav nav a:not(.btn):focus-visible{background:rgba(74,123,174,.12);border-color:rgba(74,123,174,.22)}
+body[data-theme="light"] .theme-toggle{color:#31516f}
