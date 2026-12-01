@@ -12,7 +12,6 @@
   function chatSearchBlob(p){return searchForms([p?.name||'',p?.category_name||'',...searchAliases(p?.name||'')].join(' ')).join(' ');}
   let products=[], byId=new Map(), search, productsLoaded=false, productsRefreshing=false, statusTimerStarted=false;
   const quoteCache=new Map();
-  window.addEventListener('base-usd-rate-updated',()=>document.getElementById('chatFixPanel')?.refreshUsd?.());
 
   async function api(body){
     const r=await fetch(endpoint,{method:'POST',headers:{apikey:anon,Authorization:'Bearer '+anon,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -88,8 +87,7 @@
     panel.style.display='block';if(grid)grid.style.display='';if(search)search.style.display='block';
     const form=panel.querySelector('#chatFixForm'),qty=panel.querySelector('#chatFixQty'),total=panel.querySelector('#chatFixTotal'),err=panel.querySelector('#chatFixQtyError'),btn=panel.querySelector('#chatFixBuy'),note=panel.querySelector('#chatFixNote');
     let quoteValue=null,quotedQty='',timer=null,quoteSeq=0,shownSaleSyp=null,pricePending=false;
-    const renderSalePrice=(value,pending=false)=>{shownSaleSyp=String(value);pricePending=pending;const usd=window.baseCardUsdEquivalentFromSyp?.(value);total.innerHTML=`السعر النهائي: <b>${formatMoney(value)} ل.س جديدة</b><br><span class="package-usd">${usd?`≈ ${esc(usd)}`:'يظهر السعر بالدولار بعد تحميل سعر الصرف.'}</span>${pending?'<br><small>جارٍ تأكيد السعر…</small>':''}`};
-    panel.refreshUsd=()=>{if(shownSaleSyp!==null)renderSalePrice(shownSaleSyp,pricePending)};
+    const renderSalePrice=(value,pending=false)=>{shownSaleSyp=String(value);pricePending=pending;total.innerHTML=`السعر النهائي: <b>${formatMoney(value)} ل.س جديدة</b>${pending?'<br><small>جارٍ تأكيد السعر…</small>':''}`};
     const updateQuote=async()=>{
       const raw=numText(qty.value),number=Number(raw),seq=++quoteSeq;quoteValue=null;quotedQty='';btn.disabled=true;
       const belowMin=Number.isFinite(number)&&number<lim.min,aboveMax=Number.isFinite(number)&&Number.isFinite(lim.max)&&number>lim.max;if(!Number.isFinite(number)||belowMin||aboveMax||(lim.exact&&!lim.exact.includes(number))){err.textContent=belowMin?`أقل كمية مسموحة هي ${lim.min.toLocaleString('ar-SY')}.`:aboveMax?`أقصى كمية مسموحة هي ${lim.max.toLocaleString('ar-SY')}.`:`الكمية غير صحيحة؛ ${range}.`;total.textContent='';shownSaleSyp=null;pricePending=false;return}
