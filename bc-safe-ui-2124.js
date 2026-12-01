@@ -104,6 +104,8 @@
  .bc-menu-auth[data-action=logout],body[data-theme=light] .bc-menu-auth[data-action=logout]{display:flex;justify-content:center;width:100%;min-height:58px;margin:10px 0;padding:15px;border:1px solid #c3263b;border-radius:13px;background:#be253c;color:#fff;font-size:15px;font-weight:900}
  .bc-menu-auth[data-action=logout]:hover{background:#9e1d30}
  .bc-desktop-balance[hidden]{display:none!important}
+ body[data-theme=light] .wallet-card #balanceSyp{color:#20354d!important}
+ body.layout-refresh-v1 .site-header .nav nav a.bc-desktop-balance:not([hidden]):hover,body.layout-refresh-v1 .site-header .nav nav a.bc-desktop-balance:not([hidden]):focus-visible{color:#fff!important;background:#0b5032!important}
  body.layout-refresh-v1 .site-header .nav nav a.bc-desktop-balance:not([hidden]){display:flex;justify-content:center;min-height:48px;color:#e9fff3;background:#12613e;border:1px solid #38ba79;font-size:13px;font-weight:900}
  .bc-mobile-account.is-signed{max-width:min(58vw,230px);padding:4px 10px;min-height:42px}
  .bc-balance-text{max-width:none;overflow:visible;text-overflow:clip;font-size:11px}
