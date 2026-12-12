@@ -1,4 +1,3 @@
-/* Base Card palette: deep navy + white, with a soft blue-gray light mode. */
 :root{
   --bg:#071426;--panel:#0d1d33;--panel2:#122640;--line:rgba(148,180,220,.18);
   --text:#f4f8ff;--muted:#a9bbd2;--blue:#2f65a3;--cyan:#76b7ef;--violet:#557eae;
@@ -69,3 +68,33 @@ body.layout-refresh-v1 .whatsapp,body.layout-refresh-v1 #accountSecurityBtn{back
 body.layout-refresh-v1 .game-card,body.layout-refresh-v1 .game-card:nth-child(2){background:linear-gradient(145deg,#162c4b,#0d1d33);border-color:var(--line)}
 body.layout-refresh-v1[data-theme="light"] .game-card,body.layout-refresh-v1[data-theme="light"] .game-card:nth-child(2){background:linear-gradient(145deg,#e8f0f9,#f8fafd);border-color:#d5e0ec;color:#26374d}
 body.layout-refresh-v1[data-theme="light"] .package-card.selected{background:#dceafa;border-color:#497bad;box-shadow:0 0 0 2px #497bad44}
+
+/* Elegant, compact Sham Cash top-up presentation. Scoped to the top-up section. */
+#topup .section-title{margin-bottom:18px}
+#topup .topup-panel{position:relative;overflow:hidden;border:1px solid rgba(118,183,239,.28);background:linear-gradient(145deg,rgba(25,51,81,.92),var(--panel) 58%);box-shadow:0 20px 55px rgba(0,0,0,.2)}
+#topup .topup-panel:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#83c8ff,transparent);opacity:.8}
+#topup .topup-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid rgba(118,183,239,.25);border-radius:999px;background:rgba(118,183,239,.08);color:#9bd2ff;font-size:11px;font-weight:700}
+#topup .topup-panel h3{margin:15px 0 3px;font-size:21px;letter-spacing:-.2px}
+#topup .topup-panel>.muted{margin-bottom:14px}
+#topup .minimum-topup-note{margin:8px 0;padding:10px 12px;border:1px solid rgba(118,183,239,.15);border-radius:11px;background:rgba(118,183,239,.055);color:var(--muted);font-size:11px;line-height:1.65}
+#topup .minimum-topup-note strong{color:var(--text)}
+#topup #walletPaymentInfo{margin:12px 0;padding:13px 14px;border:1px solid rgba(118,183,239,.22);border-radius:12px;background:linear-gradient(120deg,rgba(118,183,239,.1),rgba(118,183,239,.025));color:var(--text);font-weight:700;line-height:1.8}
+#topup .qr-box{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.08)}
+#topup .field-grid{gap:12px}
+#topup .field-grid label{font-weight:700}
+#topup .field-grid input{min-height:48px;border-radius:12px;font-size:14px}
+#topup #topupForm>.btn{width:100%;min-height:49px;border-radius:12px;font-size:14px}
+#topup .side{border-color:var(--line);background:linear-gradient(155deg,rgba(19,42,68,.9),var(--panel) 65%)}
+#topup .steps{gap:14px;margin:20px 0}
+#topup .steps>div{align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+#topup .steps b{flex:0 0 28px}
+#topup .payment{margin-top:12px;border-radius:13px}
+#topup .payment .btn{margin-top:10px}
+body[data-theme="light"] #topup .topup-panel{background:linear-gradient(145deg,#f3f8fe,#fff 62%);box-shadow:0 16px 40px rgba(35,62,94,.09)}
+body[data-theme="light"] #topup .topup-panel:before{background:linear-gradient(90deg,transparent,#4f88bd,transparent)}
+body[data-theme="light"] #topup .topup-badge{color:#315e89;background:#eaf3fc;border-color:#d3e3f4}
+body[data-theme="light"] #topup #walletPaymentInfo{background:linear-gradient(120deg,#eff6fd,#f8fbff);color:#26374d}
+body[data-theme="light"] #topup .side{background:linear-gradient(155deg,#f2f7fd,#fff 65%)}
+body[data-theme="light"] #topup .steps>div{background:#f8fafd}
+@media(max-width:760px){#topup .two-col{grid-template-columns:1fr}#topup .topup-panel,#topup .side{padding:18px}#topup .section-title h2{font-size:23px}#topup .field-grid{grid-template-columns:1fr;gap:10px}#topup .field-grid label.full{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){#topup *{scroll-behavior:auto!important;transition-duration:.01ms!important}}
