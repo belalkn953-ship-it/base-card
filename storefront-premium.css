@@ -722,3 +722,9 @@ body.layout-refresh-v1[data-theme="light"] [data-main-section="shop"] .game-card
  body.layout-refresh-v1 #sectionHome .bc-transfer-art span+span{background:linear-gradient(145deg,#d83d58,#8b1832)}
  body.layout-refresh-v1[data-theme="light"] #sectionHome .quick-section-card .quick-icon:has(.bc-transfer-art){background:linear-gradient(145deg,#e4f3ff,#c5e3fb)!important}
 }
+
+/* Home is a category launcher only; account utilities stay in the bottom bar. */
+@media(max-width:900px){
+ body.layout-refresh-v1 #sectionHome .quick-section-card:last-child{grid-column:auto!important}
+ body.layout-refresh-v1 #sectionHome .quick-sections-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
