@@ -728,3 +728,67 @@ body.layout-refresh-v1[data-theme="light"] [data-main-section="shop"] .game-card
  body.layout-refresh-v1 #sectionHome .quick-section-card:last-child{grid-column:auto!important}
  body.layout-refresh-v1 #sectionHome .quick-sections-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+/* Base Card portrait category cards and balanced mobile navigation */
+@media(max-width:900px){
+ body.layout-refresh-v1 #sectionHome .quick-sections-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:17px 10px!important;align-items:start!important;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;min-height:0!important;
+  padding:0!important;gap:0!important;border:1px solid rgba(112,190,255,.25)!important;
+  border-radius:17px!important;overflow:hidden!important;
+  background:linear-gradient(155deg,#102b49,#071421 78%)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07)!important;
+  text-align:center!important;transition:transform .18s ease,box-shadow .18s ease!important;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card .quick-icon{
+  width:100%!important;height:auto!important;min-height:0!important;aspect-ratio: .76 / 1!important;
+  flex:none!important;display:grid!important;place-items:center!important;
+  border:0!important;border-radius:0!important;
+  background:radial-gradient(circle at 50% 30%,rgba(54,154,255,.28),transparent 58%),linear-gradient(160deg,#173e68,#0a1c31)!important;
+  overflow:hidden!important;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card strong{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-height:48px!important;margin:0!important;padding:8px 4px!important;
+  color:#f4f8ff!important;font-size:clamp(10px,3vw,13px)!important;
+  font-weight:800!important;line-height:1.45!important;text-align:center!important;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card small,
+ body.layout-refresh-v1 #sectionHome .quick-section-card b,
+ body.layout-refresh-v1 #sectionHome .quick-section-card:before,
+ body.layout-refresh-v1 #sectionHome .quick-section-card:after{display:none!important}
+ body.layout-refresh-v1 #sectionHome .quick-section-card:last-child{grid-column:auto!important}
+ body.layout-refresh-v1 #sectionHome .quick-section-card:active{transform:translateY(2px) scale(.985)!important}
+ body.layout-refresh-v1 #sectionHome .quick-section-card .bc-social-app-art{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;padding:8px;box-sizing:border-box;
+ }
+ body.layout-refresh-v1 #sectionHome .bc-social-app-art svg{width:100%;height:88%;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+ body.layout-refresh-v1 #sectionHome .bc-social-app-art span{
+  color:#b9e3ff;font-size:clamp(7px,2.1vw,10px);font-weight:800;white-space:nowrap;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card .quick-icon img{
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:cover!important;padding:7px!important;box-sizing:border-box!important;
+ }
+ body.layout-refresh-v1[data-theme="light"] #sectionHome .quick-section-card{
+  background:linear-gradient(155deg,#f8fcff,#dcefff)!important;border-color:#b9d8f1!important;
+  box-shadow:0 9px 22px rgba(40,100,150,.13)!important;
+ }
+ body.layout-refresh-v1[data-theme="light"] #sectionHome .quick-section-card strong{color:#173b5c!important}
+ body.layout-refresh-v1[data-theme="light"] #sectionHome .quick-section-card .quick-icon{
+  background:radial-gradient(circle at 50% 30%,rgba(64,154,232,.2),transparent 58%),linear-gradient(160deg,#e9f6ff,#c5e5fc)!important;
+ }
+ body.layout-refresh-v1 .bc-mobile-bottom{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ body.layout-refresh-v1 .bc-mobile-bottom a{min-width:0!important;padding-inline:2px!important}
+ body.layout-refresh-v1 .bc-mobile-bottom a span{font-size:clamp(9px,2.5vw,11px)!important;white-space:nowrap!important}
+}
+@media(max-width:360px){
+ body.layout-refresh-v1 #sectionHome .quick-sections-grid{gap:12px 7px!important}
+ body.layout-refresh-v1 #sectionHome .quick-section-card strong{font-size:9px!important}
+ body.layout-refresh-v1 .bc-mobile-bottom a span{font-size:8px!important}
+}
