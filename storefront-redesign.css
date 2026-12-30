@@ -172,3 +172,101 @@ body.layout-refresh-v1[data-theme="light"] .bc-order-result-row{background:linea
  .layout-refresh-v1 .quick-sections-grid,.layout-refresh-v1 .games-grid,.layout-refresh-v1 .packages-grid{grid-template-columns:1fr}
  .layout-refresh-v1 .bc-store-hero-actions{grid-template-columns:1fr}
 }
+
+
+/* Mobile-first viewport containment: prevent the desktop side-rail from
+   squeezing the storefront into a narrow strip on phones and tablets. */
+@media (max-width: 900px) {
+  html, body.layout-refresh-v1 {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+  body.layout-refresh-v1 .site-header {
+    position: sticky !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  body.layout-refresh-v1 .site-header .nav {
+    width: calc(100% - 20px) !important;
+    min-width: 0 !important;
+    max-width: 1160px !important;
+    min-height: 60px !important;
+    height: auto !important;
+    margin-inline: auto !important;
+    padding: 8px 0 !important;
+    flex-direction: row !important;
+  }
+  body.layout-refresh-v1 .site-header .nav nav {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  body.layout-refresh-v1 main {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  body.layout-refresh-v1 main > .section,
+  body.layout-refresh-v1 #sectionHome {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  body.layout-refresh-v1 .container {
+    width: calc(100% - 24px) !important;
+    min-width: 0 !important;
+    max-width: 760px !important;
+    margin-inline: auto !important;
+  }
+  body.layout-refresh-v1 .section-title,
+  body.layout-refresh-v1 .bc-store-hero,
+  body.layout-refresh-v1 .quick-sections-grid,
+  body.layout-refresh-v1 .games-grid,
+  body.layout-refresh-v1 .packages-grid,
+  body.layout-refresh-v1 .two-col,
+  body.layout-refresh-v1 .wallet-cards {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+@media (max-width: 640px) {
+  body.layout-refresh-v1 .quick-sections-grid,
+  body.layout-refresh-v1 .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.layout-refresh-v1 .packages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.layout-refresh-v1 .bc-store-hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.layout-refresh-v1 .bc-store-hero-art {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.layout-refresh-v1 .two-col,
+  body.layout-refresh-v1 .wallet-cards {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.layout-refresh-v1 .container > *,
+  body.layout-refresh-v1 .panel,
+  body.layout-refresh-v1 .contact-card,
+  body.layout-refresh-v1 .game-card,
+  body.layout-refresh-v1 .quick-section-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+@media (max-width: 360px) {
+  body.layout-refresh-v1 .quick-sections-grid,
+  body.layout-refresh-v1 .games-grid,
+  body.layout-refresh-v1 .packages-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
