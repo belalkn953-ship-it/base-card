@@ -446,33 +446,46 @@ Deno.serve(async (req)=>{
       for (const row of pendingRows){
         let result;
         let retryParams={};
-        if (row.provider_order_id) {
-          result = await provider(`/client/api/check?orders=${encodeURIComponent(JSON.stringify([
-            row.provider_order_id
-          ]))}`);
-        } else {
-          const product=retryProducts.find((p)=>Number(p.id)===Number(row.product_id)&&p.available!==false);
-          const rejectUnsafeRetry=async(reason)=>{
-            const final=await finalize(row,{error:reason},'reject',true);
-            await audit({user_id:row.user_id,request_id:crypto.randomUUID(),event_type:'validation_rejected',product_id:Number(row.product_id),quantity:Number(row.quantity),order_id:Number(row.id),provider_status:'reject',reason_code:reason});
-            results.push({id:row.id,status:final?.status||'rejected'});
-          };
-          if(!product||!providerProductAllowed(product)||!validQuantity(product,String(row.quantity))){
-            await rejectUnsafeRetry('retry_product_or_quantity_invalid');
-            continue;
+        try {
+          if (row.provider_order_id) {
+            result = await provider(`/client/api/check?orders=${encodeURIComponent(JSON.stringify([
+              row.provider_order_id
+            ]))}`);
+          } else {
+            const product=retryProducts.find((p)=>Number(p.id)===Number(row.product_id)&&p.available!==false);
+            const rejectUnsafeRetry=async(reason)=>{
+              const final=await finalize(row,{error:reason},'reject',true);
+              await audit({user_id:row.user_id,request_id:crypto.randomUUID(),event_type:'validation_rejected',product_id:Number(row.product_id),quantity:Number(row.quantity),order_id:Number(row.id),provider_status:'reject',reason_code:reason});
+              results.push({id:row.id,status:final?.status||'rejected'});
+            };
+            if(!product||!providerProductAllowed(product)||!validQuantity(product,String(row.quantity))){
+              await rejectUnsafeRetry('retry_product_or_quantity_invalid');
+              continue;
+            }
+            retryParams=safeOrderParams(product,await revealParams(row.params||{}));
+            if(retryParams===null){
+              await rejectUnsafeRetry('retry_params_invalid');
+              continue;
+            }
+            const attempt=await admin.rpc('register_kmcard_order_attempt',{p_user_id:row.user_id,p_request_id:crypto.randomUUID(),p_product_id:Number(row.product_id),p_quantity:Number(row.quantity),p_limit:10});
+            if(attempt.error)throw attempt.error;
+            if(!attempt.data?.allowed){results.push({id:row.id,status:row.status,deferred:true});continue;}
+            // Only catalog-declared parameters are forwarded; quantity and idempotency stay server-owned.
+            const q = new URLSearchParams({qty:String(row.quantity),order_uuid:String(row.order_uuid)});
+            for (const [k, v] of Object.entries(retryParams)) q.set(k, String(v));
+            result = await provider(`/client/api/newOrder/${Number(product.id)}/params?${q.toString()}`);
           }
-          retryParams=safeOrderParams(product,await revealParams(row.params||{}));
-          if(retryParams===null){
-            await rejectUnsafeRetry('retry_params_invalid');
-            continue;
+        } catch (providerError) {
+          const message=providerError instanceof Error?providerError.message:'';
+          if(providerBalanceError(message)){
+            const final=await finalize(row,{error:'provider_insufficient_balance'},'reject',true);
+            await audit({user_id:row.user_id,request_id:crypto.randomUUID(),event_type:'provider_error',product_id:Number(row.product_id),quantity:Number(row.quantity),order_id:Number(row.id),provider_status:'reject',reason_code:'provider_insufficient_balance'});
+            results.push({id:row.id,status:final?.status||'refunded',refunded:true});
+          }else{
+            await audit({user_id:row.user_id,request_id:crypto.randomUUID(),event_type:'provider_retry_pending',product_id:Number(row.product_id),quantity:Number(row.quantity),order_id:Number(row.id),provider_status:'wait',reason_code:'ambiguous_provider_transport_failure'});
+            results.push({id:row.id,status:row.status,retry_pending:true});
           }
-          const attempt=await admin.rpc('register_kmcard_order_attempt',{p_user_id:row.user_id,p_request_id:crypto.randomUUID(),p_product_id:Number(row.product_id),p_quantity:Number(row.quantity),p_limit:10});
-          if(attempt.error)throw attempt.error;
-          if(!attempt.data?.allowed){results.push({id:row.id,status:row.status,deferred:true});continue;}
-          // Only catalog-declared parameters are forwarded; quantity and idempotency stay server-owned.
-          const q = new URLSearchParams({qty:String(row.quantity),order_uuid:String(row.order_uuid)});
-          for (const [k, v] of Object.entries(retryParams)) q.set(k, String(v));
-          result = await provider(`/client/api/newOrder/${Number(product.id)}/params?${q.toString()}`);
+          continue;
         }
         const rawStatus = providerStatus(row.provider_order_id ? (result?.data || [])[0] || result : result);
         const status = providerBalanceError(result) ? 'reject' : rawStatus;
@@ -667,21 +680,49 @@ Deno.serve(async (req)=>{
       try {
         result = await provider(`/client/api/newOrder/${Number(p.id)}/params?${q.toString()}`);
       } catch (providerError) {
-        const final = await finalize({id:Number(row.id)},{error:'provider_request_failed'},'reject',true);
+        // A transport failure is ambiguous: KM Card may have accepted the order
+        // even if the response never reached us. Keep the wallet charge and let
+        // the scheduled poll retry with the same order_uuid (provider idempotency).
+        const errorMessage = providerError instanceof Error ? providerError.message : '';
+        const isProviderBalanceFailure = providerBalanceError(errorMessage);
+        if (isProviderBalanceFailure) {
+          const final = await finalize(
+            {id:Number(row.id)},
+            {error:'provider_insufficient_balance'},
+            'reject',
+            true
+          );
+          await audit({
+            user_id: ud.user.id, request_id: requestId, event_type: 'provider_error',
+            product_id: productId, quantity: qty, order_id: Number(row.id),
+            provider_status: 'reject', reason_code: 'provider_insufficient_balance'
+          });
+          return json({
+            ok: false,
+            order_id: row.id,
+            order_number: row.order_number,
+            status: final?.status || 'refunded',
+            provider_status: 'reject',
+            refunded: true,
+            error: 'لا يوجد رصيد كافٍ لدى مزود الشحن حاليًا، تمت إعادة المبلغ إلى محفظتك'
+          }, 200, req);
+        }
         await audit({
-          user_id: ud.user.id, request_id: requestId, event_type: 'provider_error',
+          user_id: ud.user.id, request_id: requestId, event_type: 'provider_retry_pending',
           product_id: productId, quantity: qty, order_id: Number(row.id),
-          provider_status: 'reject', reason_code: 'provider_request_failed'
+          provider_status: 'wait', reason_code: 'ambiguous_provider_transport_failure'
         });
         return json({
-          ok: false,
+          ok: true,
           order_id: row.id,
           order_number: row.order_number,
-          status: final?.status || 'rejected',
-          provider_status: 'reject',
-          refunded: true,
-          error: 'تواصل مع الدعم'
-        });
+          status: 'processing',
+          provider_status: 'wait',
+          charged_syp: row.charged_syp,
+          refunded: false,
+          retrying: true,
+          message: 'تم استلام طلبك، وجارٍ التحقق من نتيجة مزود الشحن'
+        }, 200, req);
       }
       const rawStatus = providerStatus(result);
       const providerLowBalance=providerBalanceError(result);

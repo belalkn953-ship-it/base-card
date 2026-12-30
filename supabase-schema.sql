@@ -12,13 +12,16 @@ create table if not exists public.profiles (
 );
 
 create or replace function public.handle_new_user()
-returns trigger language plpgsql security definer set search_path = public as $$
+returns trigger language plpgsql security definer set search_path = public, pg_temp as $
 begin
   insert into public.profiles(id,email,name,avatar)
   values (new.id, coalesce(new.email,''), coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', coalesce(new.email,'')), coalesce(new.raw_user_meta_data->>'avatar_url',''))
   on conflict (id) do update set email=excluded.email, name=excluded.name, avatar=excluded.avatar, updated_at=now();
   return new;
-end; $$;
+end; $;
+
+-- Trigger-only helper; do not expose it as a callable Data API function.
+revoke all on function public.handle_new_user() from public, anon, authenticated;
 
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_user();
@@ -93,9 +96,13 @@ insert into public.settings(key,value) values
 on conflict(key) do nothing;
 
 create or replace function public.is_admin()
-returns boolean language sql stable security definer set search_path = public as $$
-  select exists(select 1 from public.profiles where id=auth.uid() and role='admin');
-$$;
+returns boolean language sql stable security definer set search_path = public, pg_temp as $
+  select exists(select 1 from public.profiles where id=(select auth.uid()) and role='admin');
+$;
+
+-- Admin checks are only needed by authenticated policies and must not be a public RPC.
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.games enable row level security;
@@ -105,47 +112,55 @@ alter table public.orders enable row level security;
 alter table public.messages enable row level security;
 
 drop policy if exists profiles_self_or_admin on public.profiles;
-create policy profiles_self_or_admin on public.profiles for select using (id=auth.uid() or public.is_admin());
+create policy profiles_self_or_admin on public.profiles for select to authenticated using (id=(select auth.uid()) or public.is_admin());
+-- Customers must not update profiles directly: role, email and identity fields are server-managed.
 drop policy if exists profiles_self_update on public.profiles;
-create policy profiles_self_update on public.profiles for update using (id=auth.uid());
+revoke insert, update, delete on table public.profiles from public, anon, authenticated;
+grant select on table public.profiles to authenticated;
 
 drop policy if exists games_public_read on public.games;
-create policy games_public_read on public.games for select using (visible=true or public.is_admin());
+create policy games_public_read on public.games for select to anon, authenticated using (visible=true);
+drop policy if exists games_admin_read on public.games;
+create policy games_admin_read on public.games for select to authenticated using (public.is_admin());
 drop policy if exists games_admin_insert on public.games;
-create policy games_admin_insert on public.games for insert with check (public.is_admin());
+create policy games_admin_insert on public.games for insert to authenticated with check (public.is_admin());
 drop policy if exists games_admin_update on public.games;
-create policy games_admin_update on public.games for update using (public.is_admin());
+create policy games_admin_update on public.games for update to authenticated using (public.is_admin()) with check (public.is_admin());
 drop policy if exists games_admin_delete on public.games;
-create policy games_admin_delete on public.games for delete using (public.is_admin());
+create policy games_admin_delete on public.games for delete to authenticated using (public.is_admin());
 
 drop policy if exists packages_public_read on public.packages;
-create policy packages_public_read on public.packages for select using ((visible=true and exists(select 1 from public.games g where g.id=game_id and g.visible=true)) or public.is_admin());
+create policy packages_public_read on public.packages for select to anon, authenticated using (visible=true and exists(select 1 from public.games g where g.id=game_id and g.visible=true));
+drop policy if exists packages_admin_read on public.packages;
+create policy packages_admin_read on public.packages for select to authenticated using (public.is_admin());
 drop policy if exists packages_admin_insert on public.packages;
-create policy packages_admin_insert on public.packages for insert with check (public.is_admin());
+create policy packages_admin_insert on public.packages for insert to authenticated with check (public.is_admin());
 drop policy if exists packages_admin_update on public.packages;
-create policy packages_admin_update on public.packages for update using (public.is_admin());
+create policy packages_admin_update on public.packages for update to authenticated using (public.is_admin()) with check (public.is_admin());
 drop policy if exists packages_admin_delete on public.packages;
-create policy packages_admin_delete on public.packages for delete using (public.is_admin());
+create policy packages_admin_delete on public.packages for delete to authenticated using (public.is_admin());
 
 drop policy if exists settings_public_read on public.settings;
-create policy settings_public_read on public.settings for select using (true);
+create policy settings_public_read on public.settings for select to anon, authenticated using (true);
 drop policy if exists settings_admin_write on public.settings;
-create policy settings_admin_write on public.settings for all using (public.is_admin()) with check (public.is_admin());
+create policy settings_admin_write on public.settings for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
-drop policy if exists orders_insert_own on public.orders;
-create policy orders_insert_own on public.orders for insert with check (auth.uid()=user_id);
+-- Orders are created through validated, transactional RPCs; no direct customer INSERT policy.
 drop policy if exists orders_read_own_or_admin on public.orders;
-create policy orders_read_own_or_admin on public.orders for select using (auth.uid()=user_id or public.is_admin());
+create policy orders_read_own_or_admin on public.orders for select to authenticated using ((select auth.uid())=user_id or public.is_admin());
 drop policy if exists orders_admin_update on public.orders;
-create policy orders_admin_update on public.orders for update using (public.is_admin());
+create policy orders_admin_update on public.orders for update to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists messages_insert_any on public.messages;
-create policy messages_insert_any on public.messages for insert with check (auth.uid()=user_id or user_id is null);
+create policy messages_insert_any on public.messages for insert to anon, authenticated with check ((select auth.uid())=user_id or user_id is null);
 drop policy if exists messages_admin_read on public.messages;
-create policy messages_admin_read on public.messages for select using (public.is_admin());
+create policy messages_admin_read on public.messages for select to authenticated using (public.is_admin());
 
-insert into storage.buckets(id,name,public) values ('receipts','receipts',true) on conflict(id) do nothing;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values ('receipts','receipts',false,8388608,array['image/jpeg','image/png','image/webp','image/gif'])
+on conflict(id) do update set public=false,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
 drop policy if exists receipts_upload_own on storage.objects;
 create policy receipts_upload_own on storage.objects for insert to authenticated with check (bucket_id='receipts' and (storage.foldername(name))[1]=auth.uid()::text);
 drop policy if exists receipts_public_read on storage.objects;
-create policy receipts_public_read on storage.objects for select using (bucket_id='receipts');
+drop policy if exists receipts_admin_read on storage.objects;
+create policy receipts_admin_read on storage.objects for select to authenticated using (bucket_id='receipts' and public.is_admin());
