@@ -168,3 +168,96 @@ body.layout-refresh-v1[data-theme="light"] .btn:not(.ghost){
     transition-duration:.01ms!important;animation-duration:.01ms!important;
   }
 }
+
+
+/* Mobile-first storefront normalization: the page must use the full device width. */
+@media (max-width: 900px) {
+  html, body.layout-refresh-v1 {
+    display:block !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    margin:0 !important;
+    overflow-x:hidden !important;
+  }
+  body.layout-refresh-v1 main,
+  body.layout-refresh-v1 main#home,
+  body.layout-refresh-v1 main > #sectionHome,
+  body.layout-refresh-v1 main > .section,
+  body.layout-refresh-v1 #sectionHome > .container,
+  body.layout-refresh-v1 main > [data-main-section] {
+    display:block;
+    position:relative;
+    float:none !important;
+    inset:auto !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    transform:none !important;
+  }
+  body.layout-refresh-v1 main { padding:0 0 90px !important; }
+  body.layout-refresh-v1 #sectionHome > .container,
+  body.layout-refresh-v1 main > [data-main-section] > .container {
+    width:calc(100% - 24px) !important;
+    max-width:680px !important;
+    margin-inline:auto !important;
+  }
+  body.layout-refresh-v1 .site-header { display:none !important; }
+  body.layout-refresh-v1 .bc-mobile-topbar { display:flex !important; width:100% !important; }
+  body.layout-refresh-v1 .bc-mobile-bottom { display:grid !important; width:100% !important; }
+  body.layout-refresh-v1 .bc-store-hero {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    padding:18px !important;
+    margin:14px 0 18px !important;
+  }
+  body.layout-refresh-v1 .bc-store-hero-copy,
+  body.layout-refresh-v1 .bc-store-hero-art { min-width:0 !important; width:100% !important; }
+  body.layout-refresh-v1 .quick-sections-grid,
+  body.layout-refresh-v1 .games-grid,
+  body.layout-refresh-v1 .packages-grid {
+    display:grid !important;
+    width:100% !important;
+    max-width:100% !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  body.layout-refresh-v1 .quick-section-card {
+    display:flex !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:158px !important;
+    padding:12px !important;
+    aspect-ratio:auto !important;
+    overflow:hidden !important;
+    text-align:right !important;
+  }
+  body.layout-refresh-v1 .quick-section-card strong,
+  body.layout-refresh-v1 .quick-section-card small {
+    max-width:100% !important;
+    overflow-wrap:anywhere !important;
+    word-break:normal !important;
+  }
+  body.layout-refresh-v1 .quick-section-card strong { font-size:13px !important; line-height:1.55 !important; }
+  body.layout-refresh-v1 .quick-section-card small { font-size:11px !important; line-height:1.65 !important; }
+  body.layout-refresh-v1 .quick-section-card .quick-icon {
+    width:52px !important; height:52px !important; min-height:52px !important;
+    flex:0 0 52px !important;
+  }
+  body.layout-refresh-v1 .bc-home-compact { width:100% !important; max-width:100% !important; }
+  body.layout-refresh-v1 .bc-home-compact .quick-section-card { min-height:158px !important; }
+  body.layout-refresh-v1 .two-col,
+  body.layout-refresh-v1 .wallet-cards { grid-template-columns:minmax(0,1fr) !important; }
+  body.layout-refresh-v1 img, body.layout-refresh-v1 svg { max-width:100%; }
+}
+@media (max-width:380px) {
+  body.layout-refresh-v1 #sectionHome > .container,
+  body.layout-refresh-v1 main > [data-main-section] > .container { width:calc(100% - 18px) !important; }
+  body.layout-refresh-v1 .quick-section-card { padding:9px !important; min-height:146px !important; }
+  body.layout-refresh-v1 .quick-section-card strong { font-size:12px !important; }
+}
