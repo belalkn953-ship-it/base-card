@@ -792,3 +792,16 @@ body.layout-refresh-v1[data-theme="light"] [data-main-section="shop"] .game-card
  body.layout-refresh-v1 #sectionHome .quick-section-card strong{font-size:9px!important}
  body.layout-refresh-v1 .bc-mobile-bottom a span{font-size:8px!important}
 }
+
+@media(max-width:900px){
+ body.layout-refresh-v1 #sectionHome .bc-store-hero{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:10px 0 16px!important;padding:0!important;border:0!important;border-radius:20px!important;overflow:hidden!important;background:linear-gradient(145deg,#102b49,#071421)!important;box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08)!important}
+ body.layout-refresh-v1 #sectionHome .bc-store-hero-copy{display:none!important}
+ body.layout-refresh-v1 #sectionHome .bc-store-hero-art{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;padding:10px!important;box-sizing:border-box!important}
+ body.layout-refresh-v1 #sectionHome .bc-hero-game{min-width:0!important;min-height:145px!important;padding:10px 6px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;border:1px solid rgba(112,190,255,.26)!important;border-radius:15px!important;background:radial-gradient(circle at 50% 20%,rgba(49,151,255,.24),transparent 58%),linear-gradient(150deg,#15385f,#081727)!important;color:#f5faff!important;text-align:center!important;box-shadow:0 8px 18px rgba(0,0,0,.2)!important}
+ body.layout-refresh-v1 #sectionHome .bc-hero-symbol{width:72px!important;height:72px!important;display:grid!important;place-items:center!important}
+ body.layout-refresh-v1 #sectionHome .bc-hero-symbol img{max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+ body.layout-refresh-v1 #sectionHome .bc-hero-game strong{font-size:clamp(10px,3vw,13px)!important;font-weight:900!important}
+ body.layout-refresh-v1 #sectionHome .bc-hero-game small{font-size:10px!important;color:#a8d7ff!important}
+ body.layout-refresh-v1[data-theme="light"] #sectionHome .bc-store-hero{background:linear-gradient(145deg,#edf8ff,#d6edff)!important;box-shadow:0 10px 24px rgba(38,106,158,.14)!important}
+ body.layout-refresh-v1[data-theme="light"] #sectionHome .bc-hero-game{background:linear-gradient(145deg,#f8fcff,#dcefff)!important;border-color:#b9d8f1!important;color:#173b5c!important}
+}
