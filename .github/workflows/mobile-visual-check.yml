@@ -25,7 +25,7 @@ jobs:
           python3 -m http.server 4173 > /tmp/base-card-server.log 2>&1 &
           echo $! > /tmp/base-card-server.pid
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break || sleep 1; done
-      - name: Capture phone layouts and check overflow
+      - name: Capture phone layouts and check interactions
         run: |
           cat > mobile-check.cjs <<'EOF'
           const { chromium } = require('playwright');
@@ -34,23 +34,32 @@ jobs:
             let failed = false;
             for (const width of [360, 393, 430]) {
               const page = await browser.newPage({viewport:{width,height:852},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+              const errors = [];
+              page.on('pageerror', e => errors.push(e.message));
               await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
-              await page.waitForTimeout(4500);
+              await page.waitForTimeout(1200);
               const metrics = await page.evaluate(() => ({
                 viewport: innerWidth,
                 document: document.documentElement.scrollWidth,
                 main: Math.round(document.querySelector('main')?.getBoundingClientRect().width || 0),
                 hero: Math.round(document.querySelector('.bc-store-hero')?.getBoundingClientRect().width || 0),
                 cards: [...document.querySelectorAll('.quick-section-card')].filter(e=>getComputedStyle(e).display!=='none').length,
-                gridColumns: getComputedStyle(document.querySelector('.quick-sections-grid')).gridTemplateColumns,
                 gridColumnCount: getComputedStyle(document.querySelector('.quick-sections-grid')).gridTemplateColumns.split(' ').length,
                 homeSearch: !!document.querySelector('#bcHomeSearchInput'),
                 heroVisible: !!document.querySelector('.bc-store-hero') && getComputedStyle(document.querySelector('.bc-store-hero')).display!=='none',
-                topbar: !!document.querySelector('#bcMobileTopbar')
+                topbar: !!document.querySelector('#bcMobileTopbar'),
+                missingImages: [...document.images].filter(i=>!i.complete || i.naturalWidth===0).map(i=>i.getAttribute('src'))
               }));
+              const slideCount = await page.locator('.bc-hero-track img').count();
+              if (slideCount === 3) {
+                await page.locator('.bc-hero-next').click();
+                await page.waitForTimeout(100);
+                const moved = await page.locator('.bc-hero-track').evaluate(e=>e.style.transform);
+                if (!moved || moved === 'translateX(0%)') failed = true;
+              } else failed = true;
               await page.screenshot({path:`mobile-${width}.png`,fullPage:true});
-              console.log(JSON.stringify({width,...metrics}));
-              if (metrics.document > metrics.viewport + 1 || metrics.main < metrics.viewport * .85 || metrics.cards !== 3 || metrics.gridColumnCount !== 2 || !metrics.homeSearch || !metrics.heroVisible) failed = true;
+              console.log(JSON.stringify({width,...metrics,slideCount,errors}));
+              if (metrics.document > metrics.viewport + 1 || metrics.main < metrics.viewport * .85 || metrics.cards !== 6 || metrics.gridColumnCount !== 2 || !metrics.homeSearch || !metrics.heroVisible || !metrics.topbar || metrics.missingImages.length || errors.length) failed = true;
               await page.close();
             }
             await browser.close();
