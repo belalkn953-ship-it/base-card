@@ -700,3 +700,25 @@ body.layout-refresh-v1[data-theme="light"] [data-main-section="shop"] .game-card
  body.layout-refresh-v1 #sectionHome .quick-sections-grid{gap:15px 6px!important}
  body.layout-refresh-v1 #sectionHome .quick-section-card strong{font-size:10px!important;min-height:44px!important}
 }
+
+@media(max-width:900px){
+ body.layout-refresh-v1 #sectionHome .quick-section-card .quick-icon img{
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;padding:9px!important;box-sizing:border-box!important;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.24))!important;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card .quick-icon:has(.bc-transfer-art){
+  background:linear-gradient(145deg,#173b63,#081726)!important;
+ }
+ body.layout-refresh-v1 #sectionHome .bc-transfer-art{
+  display:flex;align-items:center;justify-content:center;gap:4px;width:100%;padding:0 5px;
+ }
+ body.layout-refresh-v1 #sectionHome .bc-transfer-art span{
+  flex:1;min-width:0;padding:13px 2px;border-radius:9px;
+  color:white;font-size:clamp(8px,2.6vw,12px);font-weight:900;
+  background:linear-gradient(145deg,#ffbd25,#dc8a00);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+ }
+ body.layout-refresh-v1 #sectionHome .bc-transfer-art span+span{background:linear-gradient(145deg,#d83d58,#8b1832)}
+ body.layout-refresh-v1[data-theme="light"] #sectionHome .quick-section-card .quick-icon:has(.bc-transfer-art){background:linear-gradient(145deg,#e4f3ff,#c5e3fb)!important}
+}
