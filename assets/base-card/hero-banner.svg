@@ -5,16 +5,13 @@
  <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#55e4ff"/><stop offset="1" stop-color="#0755c9"/></linearGradient>
  <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8ba9d5"/><stop offset="1" stop-color="#243e73"/></linearGradient>
  <linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#7892b5"/></linearGradient>
- <filter id="blur"><feGaussianBlur stdDeviation="13"/></filter>
- <filter id="shadow"><feGaussianBlur stdDeviation="4"/></filter>
 </defs>
 <rect width="472" height="398" rx="26" fill="url(#bg)"/>
-<circle cx="110" cy="170" r="180" fill="url(#glow)" opacity=".8"/>
-<circle cx="320" cy="190" r="190" fill="url(#glow)" opacity=".35"/>
+<circle cx="110" cy="170" r="180" fill="url(#glow)" opacity=".8"/><circle cx="320" cy="190" r="190" fill="url(#glow)" opacity=".35"/>
 <path d="M0 50L230 398M38 0L260 398M190 0L360 398M0 280L470 80" stroke="#1b9cff" stroke-width="3" opacity=".22"/>
 <path d="M0 355Q130 300 225 365T472 320V398H0Z" fill="#020916" opacity=".85"/>
 <!-- blue-haired gamer -->
-<g transform="translate(5 42)">
+<g transform="translate(-8 44) scale(.82)">
  <path d="M12 340Q12 250 35 218Q45 194 83 180L146 180Q194 206 205 340Z" fill="#061326" stroke="#147dff" stroke-width="4"/>
  <path d="M42 216L78 184L132 185L169 220L144 340H50Z" fill="#0b2346"/>
  <path d="M54 120Q52 55 106 40Q163 36 173 102L160 164Q138 192 94 174Q58 157 54 120Z" fill="#d4e4f6" stroke="#4aaeff" stroke-width="4"/>
@@ -24,33 +21,33 @@
  <path d="M28 245L78 187L109 216L88 340H28Z" fill="#101d36" stroke="#176ed6" stroke-width="3"/>
  <path d="M94 230L119 255L144 229L157 340H85Z" fill="#0a1427"/>
  <path d="M96 245L121 259L135 244L126 302L111 302Z" fill="url(#blue)"/>
- <path d="M101 273L125 273" stroke="#a8f3ff" stroke-width="5"/>
 </g>
-<!-- tactical soldier -->
-<g transform="translate(157 54)">
+<!-- soldier, scaled left to keep the brand text clear -->
+<g transform="translate(135 66) scale(.72)">
  <path d="M12 330Q22 235 47 197L112 176L166 199Q198 246 204 330Z" fill="#e5edf8" stroke="#7ea7d7" stroke-width="4"/>
  <path d="M46 198L81 175L119 176L158 204L144 330H54Z" fill="url(#shirt)"/>
  <path d="M80 185L103 213L125 184L139 330H65Z" fill="#14243a"/>
  <path d="M96 208L111 208L120 300L105 320L91 300Z" fill="#0b1b31"/>
  <path d="M54 202L32 330M150 203L177 330" stroke="#18283e" stroke-width="10"/>
- <path d="M50 83Q47 27 107 22Q169 27 168 86L150 112H68Z" fill="#111c2c" stroke="#9ab4d6" stroke-width="5"/>
+ <path d="M46 83Q47 27 107 22Q169 27 168 86L150 112H68Z" fill="#111c2c" stroke="#9ab4d6" stroke-width="5"/>
  <path d="M55 79Q110 47 161 79L151 102H67Z" fill="#07111f" stroke="#4bbcff" stroke-width="3"/>
  <path d="M77 112Q105 99 137 112L137 158Q110 185 80 157Z" fill="#263951"/>
  <path d="M88 128H128" stroke="#0a1424" stroke-width="14" stroke-linecap="round"/>
  <path d="M42 203L69 182L85 220L64 243ZM153 202L130 182L116 220L137 243Z" fill="#1a2e49"/>
 </g>
-<!-- brand and copy -->
+<rect x="258" y="34" width="205" height="260" rx="22" fill="#020c20" opacity=".46" stroke="#42baff" stroke-opacity=".22"/>
 <g font-family="Tahoma,Arial,sans-serif" text-anchor="end">
- <text x="452" y="96" fill="#fff" font-size="39" font-weight="900" font-style="italic">Base <tspan fill="#12a9ff">Card</tspan></text>
- <text x="451" y="151" fill="#fff" font-size="26" font-weight="900">شحن سريع وآمن</text>
- <text x="451" y="190" fill="#d9efff" font-size="21" font-weight="800">لجميع احتياجاتك الرقمية</text>
- <path d="M260 218Q350 197 450 211" stroke="#08aaff" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <text x="450" y="91" fill="#fff" font-size="31" font-weight="900" font-style="italic">Base <tspan fill="#12a9ff">Card</tspan></text>
+ <text x="450" y="143" fill="#fff" font-size="20" font-weight="900">شحن سريع وآمن</text>
+ <text x="450" y="176" fill="#d9efff" font-size="17" font-weight="800">لجميع احتياجاتك</text>
+ <text x="450" y="202" fill="#d9efff" font-size="17" font-weight="800">الرقمية</text>
+ <path d="M292 224Q360 204 450 215" stroke="#08aaff" stroke-width="5" fill="none" stroke-linecap="round"/>
 </g>
 <g font-family="Arial,sans-serif" font-weight="900" text-anchor="middle">
- <text x="300" y="352" fill="#fff" font-size="19">FREE FIRE</text>
- <rect x="348" y="324" width="58" height="39" rx="5" fill="#f3ad18" stroke="#ffe59a" stroke-width="2"/>
- <text x="377" y="350" fill="#10131b" font-size="16">PUBG</text>
- <text x="437" y="344" fill="#fff1c8" font-size="11">MOBILE</text>
+ <text x="296" y="347" fill="#fff" font-size="16">FREE FIRE</text>
+ <rect x="345" y="321" width="58" height="37" rx="5" fill="#f3ad18" stroke="#ffe59a" stroke-width="2"/>
+ <text x="374" y="346" fill="#10131b" font-size="15">PUBG</text>
+ <text x="433" y="343" fill="#fff1c8" font-size="10">MOBILE</text>
 </g>
 <rect x="2" y="2" width="468" height="394" rx="25" fill="none" stroke="#168bff" stroke-width="3"/>
 </svg>
