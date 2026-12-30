@@ -615,3 +615,88 @@ body.layout-refresh-v1[data-theme="light"] [data-main-section="shop"] .game-card
  body.layout-refresh-v1 #sectionHome .quick-sections-grid{gap:14px 6px!important}
  body.layout-refresh-v1 #sectionHome .quick-section-card strong{font-size:10px!important}
 }
+
+
+/* Final home category tile geometry: image tile + separate caption, as in reference. */
+@media(max-width:900px){
+ body.layout-refresh-v1 #sectionHome .quick-sections-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:20px 9px!important;
+  align-items:start!important;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:0!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:center!important;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card .quick-icon{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:1.08/1!important;
+  flex:none!important;
+  border:1px solid rgba(126,190,245,.25)!important;
+  border-radius:12px!important;
+  background:
+    radial-gradient(circle at 70% 22%,rgba(112,190,255,.3),transparent 36%),
+    linear-gradient(145deg,#173b63,#081726)!important;
+  color:#a9d8ff!important;
+  font-size:clamp(28px,8vw,42px)!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06)!important;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card strong{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-height:48px!important;
+  padding:7px 1px 0!important;
+  margin:0!important;
+  color:#f3f7fd!important;
+  font-size:clamp(10px,3.05vw,14px)!important;
+  font-weight:750!important;
+  line-height:1.5!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card small,
+ body.layout-refresh-v1 #sectionHome .quick-section-card b,
+ body.layout-refresh-v1 #sectionHome .quick-section-card:before,
+ body.layout-refresh-v1 #sectionHome .quick-section-card:after{display:none!important}
+ body.layout-refresh-v1 #sectionHome .quick-section-card:last-child{grid-column:2!important}
+ body.layout-refresh-v1 #sectionHome .quick-section-card:active .quick-icon{
+  transform:scale(.97);
+  filter:brightness(1.12);
+ }
+ body.layout-refresh-v1[data-theme="light"] #sectionHome .quick-section-card .quick-icon{
+  background:
+    radial-gradient(circle at 70% 22%,rgba(73,153,224,.18),transparent 36%),
+    linear-gradient(145deg,#e4f3ff,#c5e3fb)!important;
+  color:#23669e!important;
+  border-color:#b9d8f1!important;
+  box-shadow:0 6px 16px rgba(42,100,150,.1)!important;
+ }
+ body.layout-refresh-v1[data-theme="light"] #sectionHome .quick-section-card strong{color:#183653!important}
+}
+@media(max-width:350px){
+ body.layout-refresh-v1 #sectionHome .quick-sections-grid{gap:15px 6px!important}
+ body.layout-refresh-v1 #sectionHome .quick-section-card strong{font-size:10px!important;min-height:44px!important}
+}
