@@ -29,3 +29,11 @@
  .bc-home-dots button{width:11px;height:11px;border:0;border-radius:50%;background:#344a70;margin:0 5px}
  .bc-home-dots button[aria-current=true]{width:24px;border-radius:8px;background:#10aaff}
 }
+body.layout-refresh-v1 #sectionHome{padding:0!important;margin:0!important}
+body.layout-refresh-v1 #sectionHome>.container{display:none!important}
+.bc-exact-screen{position:relative;width:min(100%,520px);margin:0 auto;line-height:0;overflow:hidden;background:#020817}
+.bc-exact-screen>img{display:block;width:100%;height:auto;object-fit:contain}
+.bc-hotspot{position:absolute;display:block;z-index:5;background:transparent;border:0;outline:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bc-hotspot:active{background:#0aaaff18;box-shadow:inset 0 0 0 2px #27bfff88}
+@media(min-width:700px){.bc-exact-screen{width:min(100%,420px);box-shadow:0 12px 45px #0008;border-radius:20px;margin-top:16px}}
+body[data-theme="light"] .bc-exact-screen{box-shadow:0 12px 40px #173a6622}
