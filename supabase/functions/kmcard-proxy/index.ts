@@ -667,21 +667,49 @@ Deno.serve(async (req)=>{
       try {
         result = await provider(`/client/api/newOrder/${Number(p.id)}/params?${q.toString()}`);
       } catch (providerError) {
-        const final = await finalize({id:Number(row.id)},{error:'provider_request_failed'},'reject',true);
+        // A transport failure is ambiguous: KM Card may have accepted the order
+        // even if the response never reached us. Keep the wallet charge and let
+        // the scheduled poll retry with the same order_uuid (provider idempotency).
+        const errorMessage = providerError instanceof Error ? providerError.message : '';
+        const isProviderBalanceFailure = providerBalanceError(errorMessage);
+        if (isProviderBalanceFailure) {
+          const final = await finalize(
+            {id:Number(row.id)},
+            {error:'provider_insufficient_balance'},
+            'reject',
+            true
+          );
+          await audit({
+            user_id: ud.user.id, request_id: requestId, event_type: 'provider_error',
+            product_id: productId, quantity: qty, order_id: Number(row.id),
+            provider_status: 'reject', reason_code: 'provider_insufficient_balance'
+          });
+          return json({
+            ok: false,
+            order_id: row.id,
+            order_number: row.order_number,
+            status: final?.status || 'refunded',
+            provider_status: 'reject',
+            refunded: true,
+            error: 'لا يوجد رصيد كافٍ لدى مزود الشحن حاليًا، تمت إعادة المبلغ إلى محفظتك'
+          }, 200, req);
+        }
         await audit({
-          user_id: ud.user.id, request_id: requestId, event_type: 'provider_error',
+          user_id: ud.user.id, request_id: requestId, event_type: 'provider_retry_pending',
           product_id: productId, quantity: qty, order_id: Number(row.id),
-          provider_status: 'reject', reason_code: 'provider_request_failed'
+          provider_status: 'wait', reason_code: 'ambiguous_provider_transport_failure'
         });
         return json({
-          ok: false,
+          ok: true,
           order_id: row.id,
           order_number: row.order_number,
-          status: final?.status || 'rejected',
-          provider_status: 'reject',
-          refunded: true,
-          error: 'تواصل مع الدعم'
-        });
+          status: 'processing',
+          provider_status: 'wait',
+          charged_syp: row.charged_syp,
+          refunded: false,
+          retrying: true,
+          message: 'تم استلام طلبك، وجارٍ التحقق من نتيجة مزود الشحن'
+        }, 200, req);
       }
       const rawStatus = providerStatus(result);
       const providerLowBalance=providerBalanceError(result);
