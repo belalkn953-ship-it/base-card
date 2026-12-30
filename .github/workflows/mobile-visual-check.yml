@@ -50,7 +50,7 @@ jobs:
               }));
               await page.screenshot({path:`mobile-${width}.png`,fullPage:true});
               console.log(JSON.stringify({width,...metrics}));
-              if (metrics.document > metrics.viewport + 1 || metrics.main < metrics.viewport * .85 || metrics.cards < 6 || metrics.gridColumnCount !== 3 || !metrics.homeSearch || metrics.heroVisible) failed = true;
+              if (metrics.document > metrics.viewport + 1 || metrics.main < metrics.viewport * .85 || metrics.cards !== 3 || metrics.gridColumnCount !== 3 || !metrics.homeSearch || !metrics.heroVisible) failed = true;
               await page.close();
             }
             await browser.close();
