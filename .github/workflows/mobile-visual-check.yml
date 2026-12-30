@@ -44,7 +44,7 @@ jobs:
                 cards: [...document.querySelectorAll('.quick-section-card')].filter(e=>getComputedStyle(e).display!=='none').length,
                 gridColumns: getComputedStyle(document.querySelector('.quick-sections-grid')).gridTemplateColumns,
                 gridColumnCount: getComputedStyle(document.querySelector('.quick-sections-grid')).gridTemplateColumns.split(' ').length,
-                homeSearch: !!document.querySelector('#bcHomeSearch'),
+                homeSearch: !!document.querySelector('#bcHomeSearchInput'),
                 heroVisible: !!document.querySelector('.bc-store-hero') && getComputedStyle(document.querySelector('.bc-store-hero')).display!=='none',
                 topbar: !!document.querySelector('#bcMobileTopbar')
               }));
