@@ -133,7 +133,7 @@ function parseFlexibleAmount(value){let s=String(value??'').trim().replace(/[٠-
 
 function whatsappNumber(v){let n=String(v||'').replace(/\D/g,'');if(n.startsWith('00'))n=n.slice(2);if(n.startsWith('0'))n='963'+n.slice(1);else if(!n.startsWith('963'))n='963'+n;return n}
 async function loadConfig(){
- const catalogPromise=window.getBaseCardProducts(false).catch(()=>[]);
+ const catalogPromise=currentUser?window.getBaseCardProducts(false).catch(()=>[]):Promise.resolve([]);
  const sectionsPromise=(async()=>{try{return await sb.from('site_sections').select('*').eq('visible',true).order('sort_order').order('id')}catch(_){return{data:[]}}})();
  const [s,g,p,sec]=await Promise.all([sb.from('settings').select('key,value'),sb.from('games').select('*').eq('visible',true).order('sort_order'),sb.from('packages').select('id,game_id,name,price,price_amount,currency,note,visible,sort_order,created_at').eq('visible',true).order('sort_order'),sectionsPromise]);
  if(s.error||g.error||p.error){
