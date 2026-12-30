@@ -1,0 +1,64 @@
+name: Mobile visual check
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install browser test tools
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start local storefront
+        run: |
+          python3 -m http.server 4173 > /tmp/base-card-server.log 2>&1 &
+          echo $! > /tmp/base-card-server.pid
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break || sleep 1; done
+      - name: Capture phone layouts and check overflow
+        run: |
+          cat > mobile-check.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            let failed = false;
+            for (const width of [360, 393, 430]) {
+              const page = await browser.newPage({viewport:{width,height:852},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+              await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+              await page.waitForTimeout(4500);
+              const metrics = await page.evaluate(() => ({
+                viewport: innerWidth,
+                document: document.documentElement.scrollWidth,
+                main: Math.round(document.querySelector('main')?.getBoundingClientRect().width || 0),
+                hero: Math.round(document.querySelector('.bc-store-hero')?.getBoundingClientRect().width || 0),
+                cards: [...document.querySelectorAll('.quick-section-card')].filter(e=>getComputedStyle(e).display!=='none').length,
+                gridColumns: getComputedStyle(document.querySelector('.quick-sections-grid')).gridTemplateColumns,
+                gridColumnCount: getComputedStyle(document.querySelector('.quick-sections-grid')).gridTemplateColumns.split(' ').length,
+                homeSearch: !!document.querySelector('#bcHomeSearch'),
+                heroVisible: !!document.querySelector('.bc-store-hero') && getComputedStyle(document.querySelector('.bc-store-hero')).display!=='none',
+                topbar: !!document.querySelector('#bcMobileTopbar')
+              }));
+              await page.screenshot({path:`mobile-${width}.png`,fullPage:true});
+              console.log(JSON.stringify({width,...metrics}));
+              if (metrics.document > metrics.viewport + 1 || metrics.main < metrics.viewport * .85 || metrics.cards < 6 || metrics.gridColumnCount !== 3 || !metrics.homeSearch || metrics.heroVisible) failed = true;
+              await page.close();
+            }
+            await browser.close();
+            if (failed) process.exit(1);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node mobile-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: base-card-mobile-screenshots
+          path: mobile-*.png
+          if-no-files-found: warn
