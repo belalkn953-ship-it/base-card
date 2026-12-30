@@ -885,3 +885,20 @@ body.layout-refresh-v1[data-theme="light"] [data-main-section="shop"] .game-card
  body.layout-refresh-v1 #sectionHome .bc-hero-banner-copy strong{font-size:34px;line-height:1.4}
  body.layout-refresh-v1 #sectionHome .bc-hero-banner-copy small{color:#b8dfff}
 }
+
+/* Final proportion and composition tuning from the phone screenshots. */
+@media(max-width:900px){
+ body.layout-refresh-v1 #sectionHome .bc-hero-banner-copy{
+  left:0!important;right:auto!important;width:62%!important;
+  text-align:right!important;direction:rtl!important;
+  background:linear-gradient(90deg,rgba(5,15,28,.86),rgba(5,15,28,.06))!important;
+  padding-inline:14px!important;
+ }
+ body.layout-refresh-v1 #sectionHome .quick-section-card{aspect-ratio:.58/1!important}
+ body.layout-refresh-v1 #sectionHome .quick-section-card .quick-icon img.bc-category-art{
+  object-fit:contain!important;padding:5px!important;box-sizing:border-box!important;
+ }
+}
+@media(max-width:360px){
+ body.layout-refresh-v1 #sectionHome .quick-section-card{aspect-ratio:.56/1!important}
+}
