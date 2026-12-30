@@ -98,3 +98,61 @@ body[data-theme="light"] #topup .side{background:linear-gradient(155deg,#f2f7fd,
 body[data-theme="light"] #topup .steps>div{background:#f8fafd}
 @media(max-width:760px){#topup .two-col{grid-template-columns:1fr}#topup .topup-panel,#topup .side{padding:18px}#topup .section-title h2{font-size:23px}#topup .field-grid{grid-template-columns:1fr;gap:10px}#topup .field-grid label.full{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){#topup *{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Base Card palette: soft electric blue on near-black; crisp blue on white. */
+body.layout-refresh-v1 {
+  --bg:#050a13;
+  --panel:#0b1524;
+  --panel2:#101f33;
+  --line:rgba(143,190,235,.18);
+  --text:#f4f8ff;
+  --muted:#a9bdd3;
+  --blue:#3d91e8;
+  --cyan:#8bcaff;
+  --violet:#5aa9f4;
+  background:radial-gradient(circle at 82% -8%,rgba(61,145,232,.16),transparent 34%),#050a13;
+  color:var(--text);
+}
+body.layout-refresh-v1 .btn:not(.ghost),
+body.layout-refresh-v1 .brand-icon {
+  background:linear-gradient(135deg,#83c8ff,#2878ca 68%,#15549a);
+  color:#04111f;
+}
+body.layout-refresh-v1 .section-title label,
+body.layout-refresh-v1 .panel label,
+body.layout-refresh-v1 .quick-section-card>b { color:#8bcaff; }
+body.layout-refresh-v1[data-theme="light"] {
+  --bg:#f5f9ff;
+  --panel:#ffffff;
+  --panel2:#eaf3fd;
+  --line:rgba(54,111,169,.18);
+  --text:#183653;
+  --muted:#637e99;
+  --blue:#2879c7;
+  --cyan:#3b8edb;
+  --violet:#5aa4ed;
+  background:#f5f9ff;
+  color:#183653;
+}
+body.layout-refresh-v1[data-theme="light"] .btn:not(.ghost),
+body.layout-refresh-v1[data-theme="light"] .brand-icon {
+  background:linear-gradient(135deg,#75bdff,#2f83d2);
+  color:#fff;
+}
+body.layout-refresh-v1[data-theme="light"] .quick-section-card,
+body.layout-refresh-v1[data-theme="light"] .quick-section-card.wallet-card-link,
+body.layout-refresh-v1[data-theme="light"] .quick-section-card.track-card,
+body.layout-refresh-v1[data-theme="light"] .quick-section-card.support-card,
+body.layout-refresh-v1[data-theme="light"] .game-card,
+body.layout-refresh-v1[data-theme="light"] .game-card:nth-child(2) {
+  background:linear-gradient(145deg,#fff,#edf5fe);
+  border-color:#d6e6f6;
+  color:#183653;
+}
+body.layout-refresh-v1[data-theme="light"] .quick-section-card small,
+body.layout-refresh-v1[data-theme="light"] .section-title p { color:#637e99; }
+body.layout-refresh-v1[data-theme="light"] .site-header {
+  background:rgba(250,253,255,.97);
+  border-color:#d8e7f6;
+}
