@@ -56,7 +56,7 @@ create policy kmcard_orders_self_read
 -- broad Data API execution access by default.
 alter default privileges for role postgres in schema public
   revoke execute on functions from anon, authenticated, service_role;
-alter default privileges for role postgres
+alter default privileges for role postgres in schema public
   revoke execute on functions from public;
 
 commit;
