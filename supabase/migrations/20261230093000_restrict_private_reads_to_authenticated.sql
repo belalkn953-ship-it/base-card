@@ -51,4 +51,12 @@ create policy kmcard_orders_self_read
   on public.kmcard_orders for select to authenticated
   using (user_id = (select auth.uid()) or public.is_admin());
 
+-- Future public RPCs must be explicitly granted to the roles that need them.
+-- This prevents a newly-created SECURITY DEFINER function from inheriting
+-- broad Data API execution access by default.
+alter default privileges for role postgres in schema public
+  revoke execute on functions from anon, authenticated, service_role;
+alter default privileges for role postgres
+  revoke execute on functions from public;
+
 commit;
