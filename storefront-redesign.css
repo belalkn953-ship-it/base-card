@@ -388,3 +388,23 @@ body.layout-refresh-v1[data-theme="light"] .bc-order-result-row{background:linea
     padding: 10px !important;
   }
 }
+
+
+/* Mobile polish pass after inspecting the 360/393/430px screenshots. */
+@media (max-width: 900px) {
+  body.layout-refresh-v1 .site-header {
+    display: none !important;
+  }
+  body.layout-refresh-v1 #sectionHome > .container > .section-title {
+    display: none !important;
+  }
+  body.layout-refresh-v1 #sectionHome .bc-store-hero {
+    margin-top: 14px !important;
+  }
+  body.layout-refresh-v1 .bc-mobile-bottom {
+    padding-bottom: calc(9px + env(safe-area-inset-bottom)) !important;
+  }
+  body.layout-refresh-v1 main {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  }
+}
