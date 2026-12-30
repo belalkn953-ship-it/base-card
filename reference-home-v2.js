@@ -21,12 +21,27 @@ function mount(){
   var arrow=document.createElement('span');arrow.className='bc-card-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';
   a.append(icon,title,desc,arrow);grid.appendChild(a);
  });
- ['digital-cards','digital-banks','other-services'].forEach(function(id){
+ var labels={'digital-cards':'بطاقات رقمية','digital-banks':'البنوك الرقمية','other-services':'خدمات أخرى'};
+ Object.keys(labels).forEach(function(id){
   if(document.getElementById(id))return;
-  var labels={'digital-cards':'بطاقات رقمية','digital-banks':'البنوك الرقمية','other-services':'خدمات أخرى'};
   var section=document.createElement('section');section.id=id;section.className='section';section.setAttribute('data-main-section',id);
-  section.innerHTML='<div class="container"><div class="section-title"><div><label>Base Card</label><h2>'+labels[id]+'</h2></div><p>سيتم عرض الخدمات المتاحة هنا عند تفعيلها.</p></div><div class="panel bc-category-notice"><span aria-hidden="true">✦</span><strong>هذا القسم قيد التجهيز</strong><p>نعمل على إضافة الخدمات المناسبة لهذا القسم. يمكنك العودة إلى الرئيسية لاختيار خدمة متاحة الآن.</p><a class="btn ghost" href="#home">العودة إلى الرئيسية</a></div></div>';
-  document.querySelector('main').appendChild(section);
+  var name=labels[id];
+  var wrap=document.createElement('div');wrap.className='container';
+  var heading=document.createElement('div');heading.className='section-title';
+  heading.innerHTML='<div><label>BASE CARD</label><h2></h2></div><p>اطلب من الدعم توفير الخدمة التي تبحث عنها.</p>';
+  heading.querySelector('h2').textContent=name;
+  var panel=document.createElement('div');panel.className='panel bc-category-notice';
+  var symbol=document.createElement('span');symbol.setAttribute('aria-hidden','true');symbol.textContent='✦';
+  var title=document.createElement('strong');title.textContent='الخدمة غير مفعّلة بعد';
+  var note=document.createElement('p');note.textContent='لن نعرض لك منتجات وهمية أو نخصم رصيداً على خدمة غير متاحة. يمكنك إرسال طلب للدعم لإضافتها.';
+  var ask=document.createElement('a');ask.className='btn';ask.href='#support';ask.dataset.requestService=name;ask.textContent='اطلب توفير '+name;
+  var back=document.createElement('a');back.className='btn ghost';back.href='#home';back.textContent='العودة إلى الرئيسية';
+  panel.append(symbol,title,note,ask,back);wrap.append(heading,panel);section.appendChild(wrap);document.querySelector('main').appendChild(section);
+ });
+ document.addEventListener('click',function(e){
+  var link=e.target.closest&&e.target.closest('[data-request-service]');if(!link)return;
+  var field=document.querySelector('#supportForm textarea[name="message"]');
+  if(field){field.value='أرغب بطلب توفير خدمة: '+link.dataset.requestService;field.dispatchEvent(new Event('input',{bubbles:true}));}
  });
  var banner=hero.querySelector('.bc-hero-banner');
  if(banner){
