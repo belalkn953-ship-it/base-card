@@ -400,10 +400,12 @@ Deno.serve(async (req)=>{
       return json({ok:true,base_sale_price_syp:String(sale)},200,req);
     }
     if (action === 'products') {
+      const {data:customerData,error:customerError}=await userClient.auth.getUser();
+      const customerAuthenticated=!customerError&&!!customerData?.user;
       const rows=await getProducts(true),chatAnchors=await ensureChatAnchors(rows);const dynamicGamePrices=await gameSaleMaps(rows),dynamicGamePricesUsd=await gameUsdSaleMaps(rows),dynamicTransferPrices=await transferSaleMaps(rows);
       const chatAnchorMap=new Map(chatAnchors.map(a=>[Number(a.product_id),a]));
       const safeFields=['id','name','available','category_name','parent_id','params','product_type','qty_values'];
-      const products=rows.filter(p=>PUBLIC_PRODUCT_IDS.has(Number(p.id))||isChatCatalogProduct(p)).map((p)=>{
+      const products=rows.filter(p=>(customerAuthenticated||!isGamePriceProduct(p))&&(PUBLIC_PRODUCT_IDS.has(Number(p.id))||isChatCatalogProduct(p))).map((p)=>{
         const safe=Object.fromEntries(safeFields.filter((k)=>p[k]!==undefined).map((k)=>[k,p[k]]));
         const id=Number(p.id),prices=dynamicGamePrices.get(id),usdPrices=dynamicGamePricesUsd.get(id),transferPrices=dynamicTransferPrices.get(id);
         if(prices){safe.sale_prices_syp=prices;if(prices['1']!==undefined)safe.sale_price_syp=prices['1'];}
