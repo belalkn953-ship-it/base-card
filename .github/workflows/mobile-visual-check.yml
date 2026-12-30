@@ -41,11 +41,14 @@ jobs:
                 hero: Math.round(document.querySelector('.bc-store-hero')?.getBoundingClientRect().width || 0),
                 cards: [...document.querySelectorAll('.quick-section-card')].filter(e=>getComputedStyle(e).display!=='none').length,
                 gridColumns: getComputedStyle(document.querySelector('.quick-sections-grid')).gridTemplateColumns,
+                gridColumnCount: getComputedStyle(document.querySelector('.quick-sections-grid')).gridTemplateColumns.split(' ').length,
+                homeSearch: !!document.querySelector('#bcHomeSearch'),
+                heroVisible: !!document.querySelector('.bc-store-hero') && getComputedStyle(document.querySelector('.bc-store-hero')).display!=='none',
                 topbar: !!document.querySelector('#bcMobileTopbar')
               }));
               await page.screenshot({path:`mobile-${width}.png`,fullPage:true});
               console.log(JSON.stringify({width,...metrics}));
-              if (metrics.document > metrics.viewport + 1 || metrics.main < metrics.viewport * .85 || metrics.cards < 6) failed = true;
+              if (metrics.document > metrics.viewport + 1 || metrics.main < metrics.viewport * .85 || metrics.cards < 6 || metrics.gridColumnCount !== 3 || !metrics.homeSearch || metrics.heroVisible) failed = true;
               await page.close();
             }
             await browser.close();
