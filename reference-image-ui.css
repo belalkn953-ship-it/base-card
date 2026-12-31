@@ -1,11 +1,11 @@
 /* Reference-image storefront: preserve existing product sections, swap only the landing shell. */
-#bcReferenceHome{display:none;direction:rtl;width:100%;max-width:520px;margin:0 auto;padding:0;line-height:0;background:#020817}
+#bcReferenceHome{display:none;direction:rtl;width:100%;max-width:520px;margin:0 auto;padding:0;line-height:0;background:#020817}#bcReferenceHome .bc-ref-canvas{aspect-ratio:841/1620!important}
 body.bc-reference-home-active #bcReferenceHome{display:block}
 body.bc-reference-home-active #sectionHome,body.bc-reference-home-active #sectionBack{display:none!important}
 body.bc-reference-home-active .site-header,body.bc-reference-home-active #bcMobileTopbar,body.bc-reference-home-active #bcMobileBottom,body.bc-reference-home-active .bc-mobile-drawer,body.bc-reference-home-active .bc-mobile-scrim{display:none!important}
 body.bc-reference-home-active main{padding:0!important;margin:0!important}
 body.bc-reference-home-active{background:#020817!important}
-#bcReferenceHome .bc-ref-canvas{position:relative;width:100%;aspect-ratio:841/1758;overflow:hidden;background:#020817}
+#bcReferenceHome .bc-ref-canvas{position:relative;width:100%;aspect-ratio:841/1620;overflow:hidden;background:#020817}
 #bcReferenceHome .bc-ref-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
 #bcReferenceHome .bc-ref-hit{position:absolute;z-index:2;display:block;border:0;background:transparent;color:transparent;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bcReferenceHome .bc-ref-hit:focus-visible{outline:2px solid #82d7ff;outline-offset:-3px;border-radius:18px}
@@ -36,10 +36,10 @@ body.bc-reference-home-active{background:#020817!important}
 #bcReferenceHome .bc-ref-search-results a,#bcReferenceHome .bc-ref-search-results span{display:block;padding:11px;color:#fff;text-decoration:none;font:700 14px Tahoma,Arial,sans-serif;border-radius:8px}
 #bcReferenceHome .bc-ref-search-results a:hover{background:#16385b}
 /* One persistent five-action bar, visible on home and on every real section. */
-#bcReferenceBottom{position:fixed;z-index:2147481000;left:0;right:0;bottom:0;height:calc(72px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#020817 url('./assets/base-card/bottom-reference-20261231-v4.webp') center center/100% 72px no-repeat;border-top:1px solid #087cff44}
-#bcReferenceBottom a{display:block;height:72px;min-width:0;background:transparent}
-body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
-body.bc-reference-home-active{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+#bcReferenceBottom{position:fixed;z-index:2147481000;left:0;right:0;bottom:0;height:calc(82px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#020817 url('./assets/base-card/bottom-reference-20261231-v4.webp') center center/100% 82px no-repeat;border-top:1px solid #087cff44}
+#bcReferenceBottom a{display:block;height:82px;min-width:0;background:transparent}
+body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+body.bc-reference-home-active{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
 body.bc-reference-home-active #bcReferenceHome .bc-ref-bottom{display:none!important}
 #bcReferenceHome .bc-ref-bottom{display:none!important}
 #bcRefDrawerLayer[hidden]{display:none!important}
