@@ -25,15 +25,11 @@ function mount(){
  if(banner){
   banner.innerHTML='<div class="bc-hero-track" aria-live="polite"><img src="./assets/base-card/hero-banner.svg" alt="Base Card لشحن الألعاب والخدمات الرقمية"><img src="./assets/base-card/hero-slide-2.svg" alt="تطبيقاتك المفضلة في Base Card"><img src="./assets/base-card/hero-slide-3.svg" alt="شحن سريع وآمن من Base Card"></div><button class="bc-hero-arrow bc-hero-prev" type="button" aria-label="الشريحة السابقة">‹</button><button class="bc-hero-arrow bc-hero-next" type="button" aria-label="الشريحة التالية">›</button>';
   var oldDots=hero.parentNode.querySelector('.bc-home-dots');if(oldDots)oldDots.remove();
-  var dots=document.createElement('div');dots.className='bc-home-dots';dots.setAttribute('aria-label','اختيار بانر العرض');
-  for(var i=0;i<3;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','عرض الشريحة '+(i+1));b.setAttribute('aria-current',i===0?'true':'false');b.dataset.slide=String(i);dots.appendChild(b);}
-  hero.after(dots);
   var track=banner.querySelector('.bc-hero-track'),buttons=Array.from(dots.querySelectorAll('button')),index=0,timer=null;
-  function show(n){index=(n+3)%3;track.style.transform='translateX('+(index*33.333333)+'%)';buttons.forEach(function(b,j){b.setAttribute('aria-current',j===index?'true':'false');});}
+  function show(n){index=(n+3)%3;track.style.transform='translateX('+(index*33.333333)+'%)';}
   function restart(){if(timer)clearInterval(timer);timer=setInterval(function(){show(index+1);},5000);}
   banner.querySelector('.bc-hero-prev').addEventListener('click',function(){show(index-1);restart();});
   banner.querySelector('.bc-hero-next').addEventListener('click',function(){show(index+1);restart();});
-  buttons.forEach(function(b){b.addEventListener('click',function(){show(Number(b.dataset.slide));restart();});});
   banner.addEventListener('mouseenter',function(){if(timer)clearInterval(timer);});
   banner.addEventListener('mouseleave',restart);
   document.addEventListener('visibilitychange',function(){if(document.hidden){if(timer)clearInterval(timer);}else restart();});
