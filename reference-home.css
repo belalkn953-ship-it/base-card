@@ -87,3 +87,19 @@ body.layout-refresh-v1[data-theme="light"] .bc-mobile-bottom a[aria-current=page
   body.layout-refresh-v1 #sectionHome .quick-section-card{aspect-ratio:1.32/1!important}
   body.layout-refresh-v1 #sectionHome .quick-section-card strong{font-size:11px!important}
 }
+
+/* Mobile header: keep the logo, account balance, top-up and full menu button inside the viewport. */
+@media(max-width:900px){
+ #bcMobileTopbar{position:sticky!important;top:0!important;z-index:1300!important;height:60px!important;min-height:60px!important;box-sizing:border-box!important;overflow:visible!important;padding-inline:10px!important;gap:6px!important}
+ #bcMobileTopbar .bc-mobile-brand{flex:0 1 auto!important;min-width:0!important;max-width:42vw!important;gap:5px!important;font-size:clamp(13px,4.2vw,16px)!important}
+ #bcMobileTopbar .bc-mobile-brand img{width:34px!important;height:34px!important;flex:0 0 34px!important}
+ #bcMobileTopbar .bc-mobile-brand span{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+ #bcMobileTopbar .bc-mobile-actions{display:flex!important;position:static!important;flex:0 0 auto!important;min-width:0!important;gap:5px!important;align-items:center!important;overflow:visible!important}
+ #bcMobileTopbar #bcMobileAccount{flex:0 1 auto!important;min-width:0!important;max-width:min(25vw,100px)!important;height:40px!important;overflow:visible!important}
+ #bcMobileTopbar #bcMobileAccount .bc-balance-text{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:clamp(10px,3vw,12px)!important}
+ #bcMobileTopbar #bcDrawerButton{position:relative!important;z-index:4!important;display:grid!important;visibility:visible!important;opacity:1!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;overflow:visible!important;padding:0!important;line-height:1!important}
+ #bcMobileTopbar #bcMobileStar,#bcMobileTopbar #bcMobilePlus{width:32px!important;height:35px!important;flex:0 0 32px!important}
+ #bcMobileTopbar:not(.bc-mobile-signed) #bcMobileStar,#bcMobileTopbar:not(.bc-mobile-signed) #bcMobilePlus{display:none!important}
+ #bcMobileTopbar.bc-mobile-signed #bcMobileStar,#bcMobileTopbar.bc-mobile-signed #bcMobilePlus{display:grid!important}
+}
+@media(max-width:380px){#bcMobileTopbar{padding-inline:7px!important;gap:4px!important}#bcMobileTopbar .bc-mobile-brand{max-width:36vw!important;font-size:13px!important}#bcMobileTopbar .bc-mobile-brand img{width:29px!important;height:29px!important;flex-basis:29px!important}#bcMobileTopbar .bc-mobile-actions{gap:3px!important}#bcMobileTopbar #bcMobileAccount{max-width:20vw!important;padding-inline:3px!important}#bcMobileTopbar #bcMobileAccount .bc-balance-text{font-size:10px!important}}
