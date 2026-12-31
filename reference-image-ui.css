@@ -3,10 +3,10 @@
 body.bc-reference-home-active #bcReferenceHome{display:block}
 body.bc-reference-home-active #sectionHome,body.bc-reference-home-active #sectionBack{display:none!important}
 body.bc-reference-home-active .site-header,body.bc-reference-home-active #bcMobileTopbar,body.bc-reference-home-active #bcMobileBottom,body.bc-reference-home-active .bc-mobile-drawer,body.bc-reference-home-active .bc-mobile-scrim{display:none!important}
-body.bc-reference-home-active main{padding:0!important;margin:0!important}
-body.bc-reference-home-active{background:#020817!important}
+body.bc-reference-home-active main{padding:0!important;margin:0!important}html.bc-ref-boot,html.bc-ref-boot body{background:#020817!important}html.bc-ref-boot body>*{visibility:hidden!important}html.bc-ref-boot body>#bcReferenceHome,html.bc-ref-boot body>#bcReferenceBottom{visibility:visible!important}html.bc-ref-boot body>main,html.bc-ref-boot body>header{display:none!important}
+body.bc-reference-home-active{background:#020817!important}body.bc-ref-loading main,body.bc-ref-loading #sectionHome,body.bc-ref-loading #sectionBack,body.bc-ref-loading .site-header,body.bc-ref-loading #bcMobileTopbar,body.bc-ref-loading #bcMobileBottom{visibility:hidden!important}body.bc-ref-loading #bcReferenceHome{display:block!important;visibility:hidden!important}
 #bcReferenceHome .bc-ref-canvas{position:relative;width:100%;aspect-ratio:841/1590;overflow:hidden;background:#020817}
-#bcReferenceHome .bc-ref-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}#bcReferenceHome .bc-ref-extra-mask{position:absolute;z-index:1;left:50%;right:0;top:81.8%;bottom:6.8%;background:#020817;pointer-events:none}#bcReferenceHome .bc-ref-old-footer-mask{position:absolute;z-index:1;left:0;right:0;bottom:0;height:7.3%;background:#020817;pointer-events:none}
+#bcReferenceHome .bc-ref-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}#bcReferenceHome .bc-ref-plus-mask{position:absolute;z-index:4;left:62.4%;top:.7%;width:8.7%;height:5.2%;background:#020817;pointer-events:none}#bcReferenceHome .bc-ref-balance-mask{position:absolute;z-index:4;left:71.2%;top:.7%;width:12%;height:5.2%;background:#020817;pointer-events:none}#bcReferenceHome .bc-ref-banks-mask{position:absolute;z-index:4;left:2.2%;top:76.7%;width:44.4%;height:21.2%;background:#020817;pointer-events:none}#bcReferenceHome .bc-ref-old-footer-mask{position:absolute;z-index:1;left:0;right:0;bottom:0;height:7.3%;background:#020817;pointer-events:none}
 #bcReferenceHome .bc-ref-hit{position:absolute;z-index:2;display:block;border:0;background:transparent;color:transparent;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bcReferenceHome .bc-ref-hit:focus-visible{outline:2px solid #82d7ff;outline-offset:-3px;border-radius:18px}
 /* Hit areas over the visible screenshot categories, in reading order. */
@@ -14,7 +14,7 @@ body.bc-reference-home-active{background:#020817!important}
 #bcReferenceHome .bc-ref-chat{left:51.1%;top:33.3%;width:45.8%;height:21.5%}
 #bcReferenceHome .bc-ref-transfer{left:2.2%;top:55.3%;width:44.4%;height:20.7%}
 #bcReferenceHome .bc-ref-cards{left:51.1%;top:55.3%;width:45.8%;height:20.7%;z-index:3}
-#bcReferenceHome .bc-ref-banks{left:2.2%;top:76.7%;width:44.4%;height:22.5%;z-index:3}
+#bcReferenceHome .bc-ref-banks{display:none!important}
 /* Main header: guest sees only a person; signed-in controls show live balance, plus and shield. */
 #bcReferenceHome .bc-ref-menu{right:2.8%;top:1.1%;width:8.2%;height:4%}
 #bcReferenceHome .bc-ref-topup{right:25%;top:1.1%;width:7.2%;height:4%}
@@ -74,3 +74,5 @@ body.bc-ref-drawer-open{overflow:hidden}
 @media(min-width:700px){#bcReferenceHome{max-width:470px;margin:20px auto;filter:drop-shadow(0 10px 34px #0007)}#bcRefDrawerLayer .bc-ref-drawer{width:min(430px,45vw)}}
 @media(max-width:900px){#bcReferenceBottom{height:calc(82px + env(safe-area-inset-bottom));background-size:100% 82px}#bcReferenceBottom a{height:82px}body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}}
 @media(max-width:380px){#bcReferenceHome .bc-ref-live-balance{font-size:10px}}
+
+html.bc-ref-boot,html.bc-ref-boot body{background:#020817!important}html.bc-ref-boot body>*{visibility:hidden!important}html.bc-ref-boot body>#bcReferenceHome,html.bc-ref-boot body>#bcReferenceBottom{visibility:visible!important}html.bc-ref-boot body>#bcReferenceHome{display:block!important}html.bc-ref-boot body>#bcReferenceHome .bc-ref-canvas{visibility:hidden!important}
