@@ -90,3 +90,77 @@ html.bc-ref-boot,html.bc-ref-boot body{background:#020817!important}html.bc-ref-
 #bcReferenceBottom a{height:clamp(54px,14.27vw,82px)!important}
 body,body.bc-reference-home-active{padding-bottom:calc(clamp(54px,14.27vw,82px) + env(safe-area-inset-bottom))!important}
 @media(max-width:900px){#bcReferenceBottom{height:calc(clamp(54px,14.27vw,82px) + env(safe-area-inset-bottom))!important;background-size:100% clamp(54px,14.27vw,82px)!important}#bcReferenceBottom a{height:clamp(54px,14.27vw,82px)!important}}
+
+
+/* Base Card visual polish — preserve existing game artwork and brand palette. */
+#bcReferenceHome{width:100%;max-width:520px;margin-inline:auto}
+#bcReferenceHome .bc-ref-canvas{width:100%;height:auto;aspect-ratio:841/1590;overflow:hidden}
+#bcReferenceHome .bc-ref-image{display:block;width:100%;height:100%;object-fit:fill}
+#bcReferenceBottom{z-index:1400;left:0;right:0;bottom:0;max-width:520px;margin-inline:auto;overflow:hidden}
+#bcReferenceBottom a{min-width:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#bcRefDrawerLayer{z-index:1500}
+#bcRefDrawerLayer .bc-ref-drawer{max-width:min(430px,92vw);overscroll-behavior:contain}
+#bcRefDrawerLayer .bc-ref-drawer img{display:block;width:100%;height:auto;object-fit:contain}
+#gamesSearchInput,#bcRefSearchInput{min-height:48px;border-radius:16px!important;border:1px solid #1b65a8!important;background:linear-gradient(145deg,#0d1b32,#081326)!important;color:#f5faff!important;box-shadow:inset 0 1px 0 #ffffff0a,0 8px 22px #0003!important}
+#gamesSearchInput:focus,#bcRefSearchInput:focus{border-color:#39aaff!important;box-shadow:0 0 0 3px #168cff25,0 8px 24px #007bff20!important}
+#sectionHome .section-title h1,#shop .section-title h2,#chatapps .section-title h2,#transfer .section-title h2{letter-spacing:0;line-height:1.35}
+#shop .container,#chatapps .container,#transfer .container,#wallet .container,#topup .container,#track .container,#support .container{width:min(100% - 24px,900px);margin-inline:auto}
+#shop .section-title,#chatapps .section-title,#transfer .section-title,#wallet .section-title,#topup .section-title,#track .section-title,#support .section-title{margin:0 0 16px;gap:8px}
+#shop .section-title h2,#chatapps .section-title h2,#transfer .section-title h2,#wallet .section-title h2,#topup .section-title h2,#track .section-title h2,#support .section-title h2{font-size:clamp(21px,5.4vw,27px)}
+#gamesGrid.games-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:11px;width:100%;margin:12px 0 24px}
+#gamesGrid .game-card.game-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-width:0;min-height:150px;height:auto;padding:12px 8px 10px;border:1px solid #23466c;border-radius:17px;background:linear-gradient(155deg,#102440 0%,#091629 65%,#07111f 100%);box-shadow:0 8px 20px #0004,inset 0 1px 0 #ffffff0a;text-align:center;overflow:hidden}
+#gamesGrid .game-card.game-tile:after{width:110px;height:110px;bottom:-76px;left:-42px;background:#168bff17}
+#gamesGrid .game-card.game-tile .km-card-catalog-image,#gamesGrid .game-card.game-tile .emoji{width:clamp(54px,17vw,72px);height:clamp(54px,17vw,72px);min-width:0;min-height:0;flex:0 0 auto;object-fit:contain;border-radius:15px;background:#0b1c34;border:1px solid #2877b8;box-shadow:0 0 0 2px #168bff16,0 6px 15px #0004}
+#gamesGrid .game-card.game-tile .emoji{display:grid;place-items:center;font-size:clamp(27px,8vw,36px)}
+#gamesGrid .game-card.game-tile h3{margin:0;width:100%;font-size:clamp(11px,3.05vw,13px);line-height:1.4;font-weight:800;overflow-wrap:anywhere}
+#gamesGrid .game-card.game-tile .badge{font-size:9px;padding:3px 7px;line-height:1.35}
+#gamesGrid .game-card.game-tile .btn{width:100%;min-height:33px;margin-top:auto;padding:6px 4px;border-radius:10px;font-size:10px;line-height:1.25;white-space:normal}
+#chatappsGrid.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+#chatappsGrid .game-card,#chatappsGrid .km-group,#chatappsGrid .chat-fix-card{min-width:0;min-height:148px;padding:14px;border:1px solid #21466d;border-radius:17px;background:linear-gradient(150deg,#102746,#071326);box-shadow:0 8px 22px #0003}
+#chatappsGrid h3{font-size:clamp(13px,3.5vw,16px);line-height:1.45;overflow-wrap:anywhere}
+#transferGrid.games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#transferGrid .km-provider{min-width:0;min-height:142px;padding:16px;border:1px solid #2369a5;border-radius:17px;background:linear-gradient(145deg,#102b50,#07162a);text-align:right}
+.packages-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.package-card{min-width:0;min-height:104px;padding:12px;border-radius:14px;border-color:#244b72;background:linear-gradient(145deg,#10233e,#091629);overflow-wrap:anywhere}
+.package-card strong,.package-card b,.package-card span{overflow-wrap:anywhere}
+#chatFixPanel,#kmProviderPanel,#transferFormPanel,.panel,.contact-card,.wallet-card{border-radius:17px}
+#chatFixPanel,#kmProviderPanel,#transferFormPanel{border:1px solid #2467a0;background:linear-gradient(145deg,#0d203a,#081426);box-shadow:0 12px 30px #0004}
+#chatappsGrid .km-status.error{display:block;grid-column:1/-1;padding:20px;border:1px solid #31577b;border-radius:16px;background:linear-gradient(145deg,#112844,#09172a);color:#e5f3ff;text-align:center;line-height:1.8}
+#shop .section-title p,#chatapps .section-title p,#transfer .section-title p{line-height:1.8}
+#shop .section-title,#chatapps .section-title,#transfer .section-title{align-items:flex-end}
+@media(min-width:700px){
+ #gamesGrid.games-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ #gamesGrid .game-card.game-tile{min-height:174px;padding:15px 11px}
+ #gamesGrid .game-card.game-tile .km-card-catalog-image,#gamesGrid .game-card.game-tile .emoji{width:78px;height:78px}
+ #gamesGrid .game-card.game-tile h3{font-size:14px}
+ #gamesGrid .game-card.game-tile .btn{font-size:12px}
+ #chatappsGrid.games-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:360px){
+ #gamesGrid.games-grid{gap:8px}
+ #gamesGrid .game-card.game-tile{min-height:138px;padding:9px 5px}
+ #gamesGrid .game-card.game-tile .km-card-catalog-image,#gamesGrid .game-card.game-tile .emoji{width:52px;height:52px}
+ #gamesGrid .game-card.game-tile h3{font-size:10px}
+ #gamesGrid .game-card.game-tile .btn{font-size:9px}
+ #chatappsGrid.games-grid,#transferGrid.games-grid,.packages-grid{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ #gamesGrid .game-card.game-tile{transition:none!important}
+}
+body[data-theme="light"] #gamesGrid .game-card.game-tile,
+body[data-theme="light"] #chatappsGrid .game-card,
+body[data-theme="light"] #chatappsGrid .km-group,
+body[data-theme="light"] #chatappsGrid .chat-fix-card,
+body[data-theme="light"] #transferGrid .km-provider,
+body[data-theme="light"] .package-card,
+body[data-theme="light"] #chatFixPanel,
+body[data-theme="light"] #kmProviderPanel,
+body[data-theme="light"] #transferFormPanel{
+ border-color:#c5dced!important;
+ background:linear-gradient(150deg,#fff,#edf6ff)!important;
+ color:#18324d!important;
+ box-shadow:0 8px 22px #245a8a12!important;
+}
+body[data-theme="light"] #gamesGrid .game-card.game-tile h3,
+body[data-theme="light"] #chatappsGrid h3{color:#173451!important}
+body[data-theme="light"] #gamesSearchInput,body[data-theme="light"] #bcRefSearchInput{background:#fff!important;color:#163653!important;border-color:#bdd7ee!important}
