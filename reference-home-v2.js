@@ -24,8 +24,8 @@ function mount(){
  var banner=hero.querySelector('.bc-hero-banner');
  if(banner){
   banner.innerHTML='<div class="bc-hero-track" aria-live="polite"><img src="./assets/base-card/hero-banner.svg" alt="Base Card لشحن الألعاب والخدمات الرقمية"><img src="./assets/base-card/hero-slide-2.svg" alt="تطبيقاتك المفضلة في Base Card"><img src="./assets/base-card/hero-slide-3.svg" alt="شحن سريع وآمن من Base Card"></div><button class="bc-hero-arrow bc-hero-prev" type="button" aria-label="الشريحة السابقة">‹</button><button class="bc-hero-arrow bc-hero-next" type="button" aria-label="الشريحة التالية">›</button>';
-  var oldDots=hero.parentNode.querySelector('.bc-home-dots');if(oldDots)oldDots.remove();
-  var track=banner.querySelector('.bc-hero-track'),buttons=Array.from(dots.querySelectorAll('button')),index=0,timer=null;
+  var oldDots=hero.parentNode.querySelector('.bc-home-dots');if(oldDots)oldDots.remove();hero.parentNode.querySelectorAll('.bc-home-dots,.bc-hero-dots,.hero-dots,.slider-dots,[aria-label="اختيار بانر العرض"]').forEach(function(node){node.remove();});
+  var track=banner.querySelector('.bc-hero-track'),index=0,timer=null;
   function show(n){index=(n+3)%3;track.style.transform='translateX('+(index*33.333333)+'%)';}
   function restart(){if(timer)clearInterval(timer);timer=setInterval(function(){show(index+1);},5000);}
   banner.querySelector('.bc-hero-prev').addEventListener('click',function(){show(index-1);restart();});
