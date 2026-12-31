@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-const homeImage='./assets/base-card/home-reference-20261231-v63.webp';
+const homeImage='./assets/base-card/home-reference-20261231-v80.webp';
 function mount(){
  if($('#bcReferenceHome'))return;const oldHome=$('#sectionHome');if(!oldHome)return;
  const root=document.createElement('section');root.id='bcReferenceHome';root.setAttribute('aria-label','الرئيسية');
