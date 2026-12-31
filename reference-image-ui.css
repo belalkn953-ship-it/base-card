@@ -1,20 +1,20 @@
 /* Reference-image storefront: preserve existing product sections, swap only the landing shell. */
-#bcReferenceHome{display:none;direction:rtl;width:100%;max-width:520px;margin:0 auto;padding:0;line-height:0;background:#020817}#bcReferenceHome .bc-ref-canvas{aspect-ratio:841/1630!important}
+#bcReferenceHome{display:none;direction:rtl;width:100%;max-width:520px;margin:0 auto;padding:0;line-height:0;background:#020817}#bcReferenceHome .bc-ref-canvas{aspect-ratio:841/1590!important}
 body.bc-reference-home-active #bcReferenceHome{display:block}
 body.bc-reference-home-active #sectionHome,body.bc-reference-home-active #sectionBack{display:none!important}
 body.bc-reference-home-active .site-header,body.bc-reference-home-active #bcMobileTopbar,body.bc-reference-home-active #bcMobileBottom,body.bc-reference-home-active .bc-mobile-drawer,body.bc-reference-home-active .bc-mobile-scrim{display:none!important}
 body.bc-reference-home-active main{padding:0!important;margin:0!important}
 body.bc-reference-home-active{background:#020817!important}
-#bcReferenceHome .bc-ref-canvas{position:relative;width:100%;aspect-ratio:841/1620;overflow:hidden;background:#020817}
+#bcReferenceHome .bc-ref-canvas{position:relative;width:100%;aspect-ratio:841/1590;overflow:hidden;background:#020817}
 #bcReferenceHome .bc-ref-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
 #bcReferenceHome .bc-ref-hit{position:absolute;z-index:2;display:block;border:0;background:transparent;color:transparent;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bcReferenceHome .bc-ref-hit:focus-visible{outline:2px solid #82d7ff;outline-offset:-3px;border-radius:18px}
 /* Hit areas over the visible screenshot categories, in reading order. */
-#bcReferenceHome .bc-ref-games{left:2.2%;top:44.5%;width:44.4%;height:17.6%}
-#bcReferenceHome .bc-ref-chat{left:51.1%;top:44.5%;width:45.8%;height:17.6%}
-#bcReferenceHome .bc-ref-transfer{left:2.2%;top:63.5%;width:44.4%;height:17.5%}
-#bcReferenceHome .bc-ref-cards{left:51.1%;top:63.5%;width:45.8%;height:17.5%}
-#bcReferenceHome .bc-ref-banks{left:2.2%;top:82.1%;width:44.4%;height:16.4%}
+#bcReferenceHome .bc-ref-games{left:2.2%;top:33.3%;width:44.4%;height:21.5%}
+#bcReferenceHome .bc-ref-chat{left:51.1%;top:33.3%;width:45.8%;height:21.5%}
+#bcReferenceHome .bc-ref-transfer{left:2.2%;top:55.3%;width:44.4%;height:20.7%}
+#bcReferenceHome .bc-ref-cards{left:51.1%;top:55.3%;width:45.8%;height:20.7%}
+#bcReferenceHome .bc-ref-banks{left:2.2%;top:76.7%;width:44.4%;height:22.5%}
 /* Main header: guest sees only a person; signed-in controls show live balance, plus and shield. */
 #bcReferenceHome .bc-ref-menu{right:2.8%;top:1.1%;width:8.2%;height:4%}
 #bcReferenceHome .bc-ref-topup{right:25%;top:1.1%;width:7.2%;height:4%}
