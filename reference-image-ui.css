@@ -76,3 +76,17 @@ body.bc-ref-drawer-open{overflow:hidden}
 @media(max-width:380px){#bcReferenceHome .bc-ref-live-balance{font-size:10px}}
 
 html.bc-ref-boot,html.bc-ref-boot body{background:#020817!important}html.bc-ref-boot body>*{visibility:hidden!important}html.bc-ref-boot body>#bcReferenceHome,html.bc-ref-boot body>#bcReferenceBottom{visibility:visible!important}html.bc-ref-boot body>#bcReferenceHome{display:block!important}html.bc-ref-boot body>#bcReferenceHome .bc-ref-canvas{visibility:hidden!important}
+
+/* Match the reference header controls without letting guest masks cover the hamburger. */
+#bcReferenceHome .bc-ref-plus-mask,#bcReferenceHome .bc-ref-balance-mask{display:none}
+#bcReferenceHome.bc-ref-signed .bc-ref-plus-mask,#bcReferenceHome.bc-ref-signed .bc-ref-balance-mask{display:block}
+#bcReferenceHome .bc-ref-menu{z-index:8!important;right:1.5%!important;top:.65%!important;width:10%!important;height:5.1%!important}
+#bcReferenceHome .bc-ref-guest-mask{display:none!important}
+#bcReferenceHome .bc-ref-guest-avatar{z-index:7!important;right:11%!important;top:.7%!important;width:8%!important;height:5%!important}
+#bcReferenceHome.bc-ref-signed .bc-ref-live-balance{z-index:7!important;right:14%!important;top:.7%!important;width:14%!important;height:5%!important;font-size:clamp(9px,2.4vw,14px)!important}
+#bcReferenceHome.bc-ref-signed .bc-ref-live-plus{z-index:7!important;right:25.3%!important;top:.75%!important;width:7.2%!important;height:4.8%!important;font-size:clamp(18px,4.5vw,24px)!important}
+#bcReferenceHome .bc-ref-live-plus{line-height:1}
+#bcReferenceBottom{height:calc(clamp(54px,14.27vw,82px) + env(safe-area-inset-bottom))!important;padding:0 0 env(safe-area-inset-bottom)!important;background-size:100% clamp(54px,14.27vw,82px)!important;border-top:0!important;box-sizing:content-box!important}
+#bcReferenceBottom a{height:clamp(54px,14.27vw,82px)!important}
+body,body.bc-reference-home-active{padding-bottom:calc(clamp(54px,14.27vw,82px) + env(safe-area-inset-bottom))!important}
+@media(max-width:900px){#bcReferenceBottom{height:calc(clamp(54px,14.27vw,82px) + env(safe-area-inset-bottom))!important;background-size:100% clamp(54px,14.27vw,82px)!important}#bcReferenceBottom a{height:clamp(54px,14.27vw,82px)!important}}
