@@ -178,3 +178,6 @@ body[data-theme="light"] #gamesSearchInput,body[data-theme="light"] #bcRefSearch
 body{padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
 @media(max-width:380px){#bcReferenceHome:not(.bc-ref-signed) .bc-ref-guest-avatar{right:10.5%!important;width:19%!important;gap:3px!important;font-size:9px!important}#bcReferenceBottom{height:calc(90px + env(safe-area-inset-bottom))!important;min-height:calc(90px + env(safe-area-inset-bottom))!important;background-size:100% 90px!important}#bcReferenceBottom a{height:90px!important;min-height:90px!important}body{padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}}
 body[data-theme=light] #bcReferenceHome:not(.bc-ref-signed) .bc-ref-guest-avatar{border-color:#8bbce8!important;background:linear-gradient(145deg,#fff,#eaf5ff)!important;color:#173b61!important;box-shadow:0 4px 12px #397bb322!important}
+
+/* Cover the three pagination marks baked into the static reference screenshot. */
+#bcReferenceHome .bc-ref-dot-mask{position:absolute;z-index:2;left:39%;top:37.2%;width:22%;height:2.7%;background:#020817;pointer-events:none}
