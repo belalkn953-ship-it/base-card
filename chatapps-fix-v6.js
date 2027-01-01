@@ -144,7 +144,7 @@
           const active=byId.get(activeId);if(active)panel?.updateChatAvailability?.(active.id,active.available);else if(panel)panel.style.display='none';
         }
       }
-    }catch(_){if(!productsLoaded)grid.innerHTML='<div class="panel km-status error">تعذر تحميل التطبيقات الآن. حاول تحديث الصفحة.</div>'}
+    }catch(_){if(!productsLoaded){const fallback=(Array.isArray(window.BC_CHAT_FALLBACK_PRODUCTS)?window.BC_CHAT_FALLBACK_PRODUCTS:[]).filter(p=>p&&Number(p.parent_id)===6&&p.available!==false&&Array.isArray(p.params)&&p.params.length&&!p.params.some(isSensitive));if(fallback.length){products=fallback;byId=new Map(products.map(p=>[Number(p.id),p]));productsLoaded=true;draw()}else grid.innerHTML='<div class="panel km-status error">تعذر تحميل التطبيقات الآن. حاول تحديث الصفحة.</div>'}}
     finally{productsRefreshing=false}
     if(!statusTimerStarted){statusTimerStarted=true;setInterval(()=>{if(document.visibilityState==='visible')run()},60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')run()});window.addEventListener('focus',run)}
   }
