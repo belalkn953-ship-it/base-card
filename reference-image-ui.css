@@ -181,3 +181,5 @@ body[data-theme=light] #bcReferenceHome:not(.bc-ref-signed) .bc-ref-guest-avatar
 
 /* Cover the three pagination marks baked into the static reference screenshot. */
 #bcReferenceHome .bc-ref-dot-mask{position:absolute;z-index:2;left:39%;top:37.2%;width:22%;height:2.7%;background:#020817;pointer-events:none}
+
+#bcReferenceHome .bc-ref-chat-art{position:absolute;z-index:1;left:55.8%;top:45.1%;width:41.1%;height:9.25%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
