@@ -5,7 +5,7 @@ function mount(){
  if(!container||!hero||!grid)return;
  var defs=[
   {title:'الألعاب',desc:'شحن الألعاب العالمية',href:'#shop',img:'category-games.svg',alt:'ألعاب الفيديو'},
-  {title:'التطبيقات',desc:'SoulChill وSoulStar',href:'#chatapps',img:'category-social-v2.svg',alt:'تطبيقات SoulChill وSoulStar'},
+  {title:'التطبيقات',desc:'SoulChill وSoulStar',href:'#chatapps',img:'category-social-chat-v3.svg',alt:'تطبيقات دردشة ومحادثات مباشرة'},
   {title:'الرصيد',desc:'شحن رصيد MTN وسيريتل',href:'#transfer',img:'category-transfer.svg',alt:'تحويل الرصيد'},
   {title:'بطاقات رقمية',desc:'بطاقات وهدايا رقمية متاحة',href:'#digital-cards',img:'category-cards.svg',alt:'بطاقات رقمية'},
   {title:'وكلاؤنا',desc:'لا يوجد وكلاء إلى الآن',href:'#agents',img:'category-agents.svg',alt:'وكلاؤنا'}
